@@ -84,7 +84,8 @@ Every page is `noindex`, `robots.txt` blocks everything, the footer says "Previe
    and a Job matching a portfolio project in the same city is shown as that project. The database sends the list
    (repository_dispatch "jobs-map", key in Supabase Vault "website_github_token") when Jobs change, nightly too;
    workflow runs tools/jobs_map.py (grouping, typo fixes CITY_ALIAS) and writes data/jobs-map.json; dots placed by
-   ZIP (data/cities.json). **Mark (Nov 14): no Job names for now**: only city/state/ZIP are saved and the panel says
+   ZIP (data/cities.json). Nov 30: Vault key fixed, automatic sends work (HTTP 204, workflow OK); the 12 city typos
+   were corrected in CFS Jobs by owner-approved SQL (CITY_ALIAS kept as a safety net). **Mark (Nov 14): no Job names for now**: only city/state/ZIP are saved and the panel says
    "N more projects". To show names later: GitHub > Settings > Secrets and variables > Actions > Variables >
    SHOW_JOB_NAMES = true (next send from the database brings them). Names of an earlier version remain in git history.
 10. **Tracking page (179):** no Job number field; a Job opens only from its QR code or a private link the PM sends.
