@@ -406,3 +406,9 @@ nav.top .icn{width:42px;height:42px;border-radius:50%;display:grid;place-items:c
 nav.top .icn:hover{background:var(--blue);color:#fff}
 nav.top .icn svg{width:17px;height:17px}
 @media (max-width:900px){nav.top .icn{width:44px;height:44px;border-radius:12px}}
+/* membership logos (RAINA now, MCA logo when the file arrives) */
+.members{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.members>span{font-size:13px}
+.members .mlogo{background:#fff;border-radius:8px;padding:6px 10px;display:inline-flex}
+.members .mlogo img{height:26px;width:auto;margin:0;display:block}
+.members .mtext{border:1px solid var(--line);border-radius:8px;padding:0 12px;height:38px;display:inline-flex;align-items:center;font-weight:700;color:#fff;letter-spacing:.06em}
+.members.big{margin:0 0 6px}.members.big .mlogo img{height:34px}.members.big .mtext{height:46px;font-size:18px}
