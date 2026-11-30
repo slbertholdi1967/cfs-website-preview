@@ -102,4 +102,4 @@ Every page is `noindex`, `robots.txt` blocks everything, the footer says "Previe
 8. **At go-live, only after board approval** (owner, Nov 14): host on Cloudflare Pages (free) connected to this repo,
    point www.cfsdesignsus.com to it (Squarespace Domains), set `PREVIEW = False` in build.py, so the footer reads "Developed by Sergio
    Bertholdi" instead of "Preview of the new website - not public"; also remove noindex and open robots.txt.
-6. Owner may tick **Enforce HTTPS** in GitHub > Settings > Pages (certificate is issued).
+6. Enforce HTTPS is on (owner, Nov 30): http:// redirects to https://.
