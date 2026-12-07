@@ -10,3 +10,22 @@ Owner: "deixe como regra de ouro, assim fica atualizado até as próximas atuali
 - What can be undone (code) is changed directly, committed and pushed in small pieces. What cannot be undone (database changes, deleting, emails or documents to customers, licenses, publishing) is done only by the owner or with the owner's explicit OK, with a backup first.
 - Every batch of changes is checked before it is called done: type check and tests; a real browser test where the test user can reach the screen; then a code review of the batch, and a security review when sign-in, permissions, server functions or the database changed. Important findings are fixed before the owner publishes. Say plainly what was NOT tested.
 - Claude Code itself changes. Before relying on a command, a setting or a "best practice", read the official changelog (https://code.claude.com/docs/en/changelog) instead of memory. About once a month, or when the owner asks, run the health check (`/doctor` with the instruction audit) and bring this file up to date.
+
+## Golden rule: company texts are written as the owner (owner, Dec 7 2026)
+
+Owner: "o pessoal está reclamando que as mensagens parecem robôs falando e isso não pega bem pra mim". Every email,
+message, announcement or note for people of the company, customers or suppliers is written in English as Sergio
+himself would write it, in the first person, ready for him to send. The same rule is in every project of the owner.
+
+- His way: formal, simple, specific, very polite. Short sentences in plain paragraphs, like a person typing an email.
+  Examples of his own: "Could the person who placed this order please let me know the prices paid?", "Please proceed
+  only with the 16G order. Thank you", "I felt it was important for them to see what was ordered, but I didn't think
+  it was necessary to show the prices."
+- Starts with "Hi Mark," / "Hi everyone,". Ends with "Thank you," or "Thank you." No signature (Outlook adds his).
+- Says the exact thing: the screen, the button, the number, the date, who does what. One subject per message.
+- No headings, no bold, no tables, no emoji, no long dashes; a list only for real steps in order, and short.
+- None of the phrases that sound like a machine or an advertisement: "I hope this finds you well", "I'm excited to",
+  "Please don't hesitate", "seamless", "streamline", "leverage", "robust", "key takeaways", "Here's what you need to
+  know", and no summary at the end repeating what was said.
+- Never promises what does not exist yet: a proposal is called a proposal.
+- It goes to his Outlook Drafts (or the chat) for him to read and send; nothing is sent to the company without his OK.
