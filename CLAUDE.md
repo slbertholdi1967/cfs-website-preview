@@ -23,7 +23,7 @@ himself would write it, in the first person, ready for him to send. The same rul
   it was necessary to show the prices."
 - Starts with "Hi Mark," / "Hi everyone,". Ends with "Thank you," or "Thank you." His signature block at the end (drafts made by the tools do not get the Outlook signature; owner, Dec 8 2026).
 - Says the exact thing: the screen, the button, the number, the date, who does what. One subject per message.
-- No headings, no bold, no tables, no emoji, no long dashes; a list only for real steps in order, and short.
+- No headings, no emoji, no long dashes; a list only for real steps in order, and short. A blank line between paragraphs (the draft tools lose paragraph spacing: use <br><br>). A comparison of two documents goes in a two-column table, never in sentences (owner, Dec 8 2026: "ser humano nenhum consegue entender desse jeito").
 - None of the phrases that sound like a machine or an advertisement: "I hope this finds you well", "I'm excited to",
   "Please don't hesitate", "seamless", "streamline", "leverage", "robust", "key takeaways", "Here's what you need to
   know", and no summary at the end repeating what was said.
