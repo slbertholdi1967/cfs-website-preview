@@ -21,7 +21,7 @@
  },
  {
   "loc": "Washington, DC",
-  "zip": "20009"
+  "zip": null
  },
  {
   "loc": "Washington, DC",
@@ -194,6 +194,10 @@
  {
   "loc": "Towson, MD",
   "zip": "21204"
+ },
+ {
+  "loc": "Charlotte, NC",
+  "zip": "28211"
  },
  {
   "loc": "Durham, NC",
