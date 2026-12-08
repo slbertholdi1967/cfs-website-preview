@@ -1,5 +1,9 @@
 [
  {
+  "loc": "Springfield, DC",
+  "zip": "22150"
+ },
+ {
   "loc": "Washington, DC",
   "zip": "20019"
  },
@@ -13,7 +17,7 @@
  },
  {
   "loc": "Washington, DC",
-  "zip": null
+  "zip": "20011"
  },
  {
   "loc": "Washington, DC",
@@ -70,6 +74,10 @@
  {
   "loc": "Millsboro, DE",
   "zip": "19966"
+ },
+ {
+  "loc": "Brandon, FL",
+  "zip": "33511"
  },
  {
   "loc": "Fort Lauderdale, FL",
@@ -242,6 +250,10 @@
  {
   "loc": "Houston, TX",
   "zip": "77026"
+ },
+ {
+  "loc": "Houston, TX",
+  "zip": "77054"
  },
  {
   "loc": "Houston, TX",
