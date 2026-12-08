@@ -33,3 +33,6 @@ himself would write it, in the first person, ready for him to send. The same rul
   know", and no summary at the end repeating what was said.
 - Never promises what does not exist yet: a proposal is called a proposal.
 - It goes to his Outlook Drafts (or the chat) for him to read and send; nothing is sent to the company without his OK.
+- "Claude" never shows anywhere the company, customers or suppliers see (owner, Dec 8 2026): no claude.ai links, no
+  name in files, PDFs, emails or pages. A page for the company is hosted on a CFS address (for example a file in
+  `public/` of CFS Core: core.apps.cfsdesignsus.com/<name>.html), never as a claude.ai artifact.
