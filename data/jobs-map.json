@@ -17,7 +17,7 @@
  },
  {
   "loc": "Washington, DC",
-  "zip": "20009"
+  "zip": null
  },
  {
   "loc": "Washington, DC",
@@ -54,6 +54,10 @@
  {
   "loc": "Washington, DC",
   "zip": "20301"
+ },
+ {
+  "loc": "Washington, DC",
+  "zip": "20011"
  },
  {
   "loc": "Dover, DE",
