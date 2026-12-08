@@ -22,7 +22,8 @@ himself would write it, in the first person, ready for him to send. The same rul
   only with the 16G order. Thank you", "I felt it was important for them to see what was ordered, but I didn't think
   it was necessary to show the prices."
 - Starts with "Hi Mark," / "Hi everyone,". Ends with "Thank you," or "Thank you." No signature typed in the draft: the tools cannot add his logo, so a typed one looks different from his standard one. Tell him to add his own with Insert > Signature before sending (owner, Dec 8 2026: "tudo tinha que ser padronizado").
-- SHORT above all (owner, Dec 8 2026, asked many times; the team complains emails are long): at most 3 to 5 short
+- ONLY THE ESSENTIAL, NO EMBELLISHMENT (owner, Dec 8 2026: "só escrever o essencial, nada de floreamento"; the team
+  complains emails are long): at most 3 to 5 short
   sentences between the greeting and "Thank you,". Only what the reader must know or do. No introductions, no
   background, no reasons he did not ask for. If it can be said in one line, it is one line.
 - Says the exact thing: the screen, the button, the number, the date, who does what. One subject per message.
