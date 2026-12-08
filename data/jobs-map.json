@@ -117,7 +117,7 @@
  },
  {
   "loc": "Baltimore, MD",
-  "zip": null
+  "zip": "21205"
  },
  {
   "loc": "Baltimore, MD",
@@ -142,6 +142,10 @@
  {
   "loc": "District Heights, MD",
   "zip": "20747"
+ },
+ {
+  "loc": "Fort Belvoir, MD",
+  "zip": null
  },
  {
   "loc": "Frederick, MD",
@@ -177,6 +181,10 @@
  },
  {
   "loc": "Rockville, MD",
+  "zip": "20852"
+ },
+ {
+  "loc": "Rockville, MD",
   "zip": "20850"
  },
  {
@@ -205,7 +213,7 @@
  },
  {
   "loc": "Norman, OK",
-  "zip": null
+  "zip": "73069"
  },
  {
   "loc": "Allegheny Township, PA",
@@ -257,7 +265,7 @@
  },
  {
   "loc": "Houston, TX",
-  "zip": null
+  "zip": "77005"
  },
  {
   "loc": "Westlake, TX",
@@ -326,6 +334,14 @@
  {
   "loc": "Falls Church, VA",
   "zip": "22046"
+ },
+ {
+  "loc": "Fort Belvoir, VA",
+  "zip": null
+ },
+ {
+  "loc": "Fredericksburg, VA",
+  "zip": "22407"
  },
  {
   "loc": "Gainesville, VA",
@@ -430,6 +446,10 @@
  {
   "loc": "Woodbridge, VA",
   "zip": "22192"
+ },
+ {
+  "loc": "Woodford, VA",
+  "zip": "22580"
  },
  {
   "loc": "Woodford, VA",
