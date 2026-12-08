@@ -21,7 +21,7 @@ himself would write it, in the first person, ready for him to send. The same rul
   Examples of his own: "Could the person who placed this order please let me know the prices paid?", "Please proceed
   only with the 16G order. Thank you", "I felt it was important for them to see what was ordered, but I didn't think
   it was necessary to show the prices."
-- Starts with "Hi Mark," / "Hi everyone,". Ends with "Thank you," or "Thank you." No signature (Outlook adds his).
+- Starts with "Hi Mark," / "Hi everyone,". Ends with "Thank you," or "Thank you." His signature block at the end (drafts made by the tools do not get the Outlook signature; owner, Dec 8 2026).
 - Says the exact thing: the screen, the button, the number, the date, who does what. One subject per message.
 - No headings, no bold, no tables, no emoji, no long dashes; a list only for real steps in order, and short.
 - None of the phrases that sound like a machine or an advertisement: "I hope this finds you well", "I'm excited to",
