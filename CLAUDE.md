@@ -11,6 +11,12 @@ Owner: "deixe como regra de ouro, assim fica atualizado até as próximas atuali
 - Every batch of changes is checked before it is called done: type check and tests; a real browser test where the test user can reach the screen; then a code review of the batch, and a security review when sign-in, permissions, server functions or the database changed. Important findings are fixed before the owner publishes. Say plainly what was NOT tested.
 - Claude Code itself changes. Before relying on a command, a setting or a "best practice", read the official changelog (https://code.claude.com/docs/en/changelog) instead of memory. About once a month, or when the owner asks, run the health check (`/doctor` with the instruction audit) and bring this file up to date.
 
+## Golden rule: short chat replies (owner, Dec 8 2026)
+
+Owner: "melhor dar uma enxugada nas conversas, está rolando muita coisa". Replies in the chat are short: what was done, what
+he does next (one step), what was not tested. No tables or lists unless he asked for a comparison. No repeating drafts
+he can read in Outlook.
+
 ## Golden rule: company texts are written as the owner (owner, Dec 7 2026)
 
 Owner: "o pessoal está reclamando que as mensagens parecem robôs falando e isso não pega bem pra mim". Every email,
