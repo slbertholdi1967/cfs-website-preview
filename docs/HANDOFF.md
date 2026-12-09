@@ -104,3 +104,8 @@ Every page is `noindex`, `robots.txt` blocks everything, the footer says "Previe
    point www.cfsdesignsus.com to it (Squarespace Domains), set `PREVIEW = False` in build.py, so the footer reads "Developed by Sergio
    Bertholdi" instead of "Preview of the new website - not public"; also remove noindex and open robots.txt.
 6. Enforce HTTPS is on (owner, Nov 30): http:// redirects to https://.
+15. **Dec 9 audit fixes:** internal files are no longer served on the website address (`_config.yml`, see README;
+   the repository is still public on github.com); test Jobs/cities dropped from the map; `PREVIEW` in build.py now
+   also drives noindex, robots.txt and sitemap.xml (item 8: only the flag changes at go-live); contact and sample
+   forms have labels, Email and Phone apart, and a working drop area (still demos); the background film loads only
+   on screens of 700 px or wider without Save-Data; system font (no Inter file in the repo). Left: photos to WebP.

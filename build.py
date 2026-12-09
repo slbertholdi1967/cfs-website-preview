@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Builds the static preview of the new CFS Designs US website (GitHub Pages, preview.cfsdesignsus.com).
 Run: python3 build.py  -> writes the HTML pages next to this file. Data: data/projects.json."""
-import html, json, os, re
+import html, json, os, re, struct
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 # Go-live switch: set PREVIEW = False when the new site replaces www.cfsdesignsus.com (owner, Nov 14 2026: the footer
-# then credits the developer). The noindex tags and robots.txt are changed at go-live too.
+# then credits the developer). This one flag also drives the search engines: while it is True every page is
+# "noindex, nofollow", robots.txt blocks everything and there is no sitemap.xml; when False the noindex tag goes away,
+# robots.txt opens and sitemap.xml is written (see seo_files).
 PREVIEW = True
+SITE_URL = "https://preview.cfsdesignsus.com" if PREVIEW else "https://www.cfsdesignsus.com"
+SITE_DESC = ("CFS Designs US fabricates and supplies rainscreen facades: shop drawings, engineering, fabrication, "
+             "subframing, flashing and distribution from a 100,000 sq ft facility in Fredericksburg, Virginia.")
+PAGES = []  # (path, in sitemap) of every page written, for sitemap.xml
 FOOTER_NOTE = "Preview of the new website &middot; not public" if PREVIEW else "Developed by Sergio Bertholdi"
 P = json.load(open(os.path.join(ROOT, "data/projects.json")))
 E = html.escape
@@ -44,29 +50,95 @@ def full(f):
     return big if os.path.exists(os.path.join(ROOT, big)) else f
 
 
-def page(path, title, body, desc="", active=""):
+_SIZES = {}
+
+
+def img_size(f):
+    """(width, height) of a JPEG or PNG in the repository, read from the file header (no extra library)."""
+    if f not in _SIZES:
+        size = None
+        try:
+            with open(os.path.join(ROOT, f), "rb") as fh:
+                head = fh.read(26)
+                if head[:8] == b"\x89PNG\r\n\x1a\n":
+                    size = struct.unpack(">II", head[16:24])
+                elif head[:2] == b"\xff\xd8":
+                    fh.seek(2)
+                    while True:
+                        b = fh.read(1)
+                        while b and b != b"\xff":
+                            b = fh.read(1)
+                        while b == b"\xff":
+                            b = fh.read(1)
+                        if not b:
+                            break
+                        m = b[0]
+                        if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7:
+                            continue
+                        n = struct.unpack(">H", fh.read(2))[0]
+                        if 0xC0 <= m <= 0xCF and m not in (0xC4, 0xC8, 0xCC):
+                            h, w = struct.unpack(">HH", fh.read(5)[1:5])
+                            size = (w, h)
+                            break
+                        fh.seek(n - 2, 1)
+        except (OSError, struct.error):
+            size = None
+        _SIZES[f] = size
+    return _SIZES[f]
+
+
+def wh(f):
+    """width/height attributes, so the page does not jump while the photo loads."""
+    size = img_size(f)
+    return f' width="{size[0]}" height="{size[1]}"' if size else ""
+
+
+def short(text, n=155):
+    """A description that fits a search result, cut at a word."""
+    text = " ".join(text.split())
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+
+
+def page(path, title, body, desc="", active="", image="img/site/hero.jpg", index=True):
     depth = path.count("/")
     r = "../" * depth
+    desc = desc or SITE_DESC
+    url = SITE_URL + "/" + ("" if path == "index.html" else path)
+    PAGES.append((path, index))
+    robots = '<meta name="robots" content="noindex, nofollow">' if PREVIEW or not index else f'<link rel="canonical" href="{url}">'
+    logo = f'<img src="{r}img/site/logo-light.png" alt="CFS Designs US"{wh("img/site/logo-light.png")}>'
     nav = "".join(f'<li><a href="{r}{h}"{" class=on" if h == active else ""}>{t}</a></li>' for h, t in NAV)
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+{robots}
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc or 'CFS Designs US, your one-stop shop for rainscreen facades.')}">
+<meta name="description" content="{E(desc)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CFS Designs US">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE_URL}/{image}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}img/site/favicon.png">
+<script>document.documentElement.className += " js";</script>
 <link rel="stylesheet" href="{r}css/site.css">
 </head><body>
-<nav class="top"><div class="wrap">
-  <a href="{r}index.html"><img src="{r}img/site/logo-light.png" alt="CFS Designs US"></a>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a href="{r}index.html">{logo}</a>
   <ul>{nav}</ul>
   <div class="right"><a class="icn" href="tel:+15404248623" aria-label="Call us: (540) 424-8623" title="Call (540) 424-8623"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><a class="icn" href="mailto:info@cfsdesignsus.com" aria-label="Email us: info@cfsdesignsus.com" title="info@cfsdesignsus.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2zm8 7 8-5H4zm0 2L4 8v10h16V8z"/></svg></a><a class="track" href="{r}tracking.html"><b></b>Track a delivery</a><a class="btn btn-blue" href="{r}contact.html">Request a quote</a>
-  <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu')"><i></i><i></i></button></div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></div>
 </div></nav>
-<div class="mnav">{nav}<a class="btn btn-blue" href="{r}contact.html">Request a quote</a></div>
+<div class="mnav" id="mnav" role="navigation" aria-label="Menu"><ul>{nav}</ul><a class="btn btn-blue" href="{r}contact.html">Request a quote</a></div>
+<main id="main">
 {body}
+</main>
 <footer><div class="wrap">
-  <div><a href="{r}index.html" aria-label="CFS Designs US home"><img src="{r}img/site/logo-light.png" alt="CFS Designs US"></a><p>Your one-stop shop for rainscreen facades.<br>5109 Commonwealth Dr<br>Fredericksburg, VA 22407</p><div class="members"><span>Member of</span><a class="mlogo" href="https://www.rainscreenassociation.org/" target="_blank" rel="noopener"><img src="{r}img/site/raina.png" alt="RAINA, Rainscreen Association in North America"></a><a class="mlogo" href="https://www.metalconstruction.org/" target="_blank" rel="noopener"><img src="{r}img/site/mca.png" alt="MCA, Metal Construction Association"></a></div><a class="social" href="https://www.linkedin.com/company/33312311/" target="_blank" rel="noopener" aria-label="CFS Designs US on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
+  <div><a href="{r}index.html" aria-label="CFS Designs US home">{logo}</a><p>Your one-stop shop for rainscreen facades.<br>5109 Commonwealth Dr<br>Fredericksburg, VA 22407</p><div class="members"><span>Member of</span><a class="mlogo" href="https://www.rainscreenassociation.org/" target="_blank" rel="noopener"><img src="{r}img/site/raina.png" alt="RAINA, Rainscreen Association in North America"{wh("img/site/raina.png")}></a><a class="mlogo" href="https://www.metalconstruction.org/" target="_blank" rel="noopener"><img src="{r}img/site/mca.png" alt="MCA, Metal Construction Association"{wh("img/site/mca.png")}></a></div><a class="social" href="https://www.linkedin.com/company/33312311/" target="_blank" rel="noopener" aria-label="CFS Designs US on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
   <div><h6>Services</h6><ul><li><a href="{r}services.html#drawings">Shop Drawings</a></li><li><a href="{r}services.html#engineering">Engineering &amp; Design</a></li><li><a href="{r}services.html#fabrication">Fabrication</a></li><li><a href="{r}services.html#subconstruction">Subconstruction</a></li><li><a href="{r}services.html#bending">Flashing &amp; Bending</a></li><li><a href="{r}services.html#distribution">Distribution</a></li></ul></div>
   <div><h6>Company</h6><ul><li><a href="{r}about.html">About us</a></li><li><a href="{r}portfolio.html">Portfolio</a></li><li><a href="{r}materials.html">Materials</a></li><li><a href="{r}systems.html">CFS Systems</a></li><li><a href="{r}careers.html">Careers</a></li><li><a href="{r}downloads/CFS-Designs-US-Brochure.pdf" download>Brochure (PDF)</a></li></ul></div>
   <div><h6>Contact</h6><ul><li><a href="tel:+15404248623">(540) 424-8623</a></li><li><a href="mailto:info@cfsdesignsus.com">info@cfsdesignsus.com</a></li><li>Mon&ndash;Fri 7:00 am&ndash;3:30 pm</li><li><a href="{r}tracking.html">Track a delivery</a></li></ul></div>
@@ -80,12 +152,13 @@ def page(path, title, body, desc="", active=""):
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w").write(content)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
 
 
 def pcard(p, r="", big=False):
     return (f'<a class="proj{" big" if big else ""}" href="{r}projects/{p["slug"]}.html" data-sector="{E(p["sector"])}" data-state="{E(p["state"])}" data-q="{E((p["name"] + " " + p["loc"] + " " + p["desc"]).lower())}">'
-            f'<div class="ph" style="background-image:url({r}img/thumbs/{p["slug"]}.jpg)"></div>'
+            f'<img class="ph" loading="lazy" decoding="async" src="{r}img/thumbs/{p["slug"]}.jpg" alt=""{wh("img/thumbs/" + p["slug"] + ".jpg")}>'
             + (f'<span class="tag">{E(p["sector"])}</span>' if p["sector"] else '') + f'<div class="cap"><b>{E(p["name"])}</b><span>{E(p["loc"])}</span></div></a>')
 
 
@@ -177,7 +250,7 @@ def home():
 </div></section>
 {factory_block(r)}
 {cta_block(r)}"""
-    write("index.html", page("index.html", "CFS Designs US | Rainscreen facades, from drawing to delivery", body))
+    write("index.html", page("index.html", "CFS Designs US | Rainscreen facades, from drawing to delivery", body, desc=SITE_DESC))
 
 
 def tracker_block(r):
@@ -200,7 +273,7 @@ def tracker_block(r):
 
 def phone_mock(r):
     return f"""<div class="phone rv">
-    <div class="top"><img src="{r}img/site/logo-light.png" alt=""><span class="pill">LIVE</span></div>
+    <div class="top"><img src="{r}img/site/logo-light.png" alt=""{wh("img/site/logo-light.png")}><span class="pill">LIVE</span></div>
     <h5>Example Project</h5>
     <div class="muted">Job DEMO-2026 &middot; 14 pallets &middot; 9 delivered</div>
     <div class="pal">
@@ -216,15 +289,22 @@ def phone_mock(r):
   </div>"""
 
 
+def bg_video(r):
+    """Muted background loop. Only the poster is in the page: js/site.js loads the film on screens of 700 px or
+    wider, unless the visitor asked to save data or to reduce motion (phones keep the photo)."""
+    return (f'<video class="bgv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" '
+            f'poster="{r}video/drone-poster.jpg" data-src="{r}video/drone-loop.mp4"></video>')
+
+
 def factory_block(r):
     return f"""<section class="factory" style="padding-top:0"><div class="wrap">
   <div class="fbox vid">
-    <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="{r}video/drone-poster.jpg"><source src="{r}video/drone-loop.mp4" type="video/mp4"></video>
+    {bg_video(r)}
     <div style="position:relative;z-index:2;max-width:540px">
       <div class="eyebrow">Our facility</div>
       <h2>100,000 square feet in Fredericksburg, Virginia.</h2>
       <p class="sub">Fabrication, bending, warehouse and loading docks on one campus, so every facade leaves complete and on time.</p>
-      <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-blue" onclick="openFilm()">&#9654;&nbsp; Watch the aerial film</button><a class="btn btn-ghost" href="{r}about.html">Our story</a><a class="btn btn-ghost" href="{r}downloads/CFS-Designs-US-Brochure.pdf" download>Brochure (PDF)</a></div>
+      <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-blue" type="button" onclick="openFilm()">&#9654;&nbsp; Watch the aerial film</button><a class="btn btn-ghost" href="{r}about.html">Our story</a><a class="btn btn-ghost" href="{r}downloads/CFS-Designs-US-Brochure.pdf" download>Brochure (PDF)</a></div>
     </div>
   </div>
 </div></section>
@@ -243,10 +323,11 @@ def cta_block(r):
 
 def quote_form():
     return """<form class="form" onsubmit="return demoSubmit(this)">
-    <input class="f" required placeholder="Name and company">
-    <input class="f" required placeholder="Email or phone">
-    <input class="f" placeholder="Project and city">
-    <label class="drop"><input type="file" multiple hidden onchange="this.parentNode.querySelector('span').textContent=this.files.length+' file(s) ready'"><span>Drop drawings here or tap to choose<br>PDF, DWG, Excel</span></label>
+    <label class="fl"><span>Name and company</span><input class="f" name="name" autocomplete="name" required></label>
+    <label class="fl"><span>Email</span><input class="f" type="email" name="email" autocomplete="email" required></label>
+    <label class="fl"><span>Phone <small>(optional)</small></span><input class="f" type="tel" name="phone" autocomplete="tel"></label>
+    <label class="fl"><span>Project and city <small>(optional)</small></span><input class="f" name="project"></label>
+    <label class="drop"><input class="vh" type="file" name="files" multiple accept=".pdf,.dwg,.dxf,.xls,.xlsx,.csv,image/*"><span>Drop drawings here or tap to choose<br>PDF, DWG, Excel</span></label>
     <button class="btn" type="submit">Request a quote &rarr;</button>
     <p class="demo-note" hidden>Preview only: nothing was sent. On the live site this request reaches our team and CFS Jobs.</p>
   </form>"""
@@ -390,8 +471,8 @@ def map_block():
 
 def portfolio():
     r = ""
-    chips = '<span class="chip on" data-f="">All</span>' + "".join(
-        f'<span class="chip" data-f="{s}">{s} <small>{sum(1 for p in P if p["sector"] == s)}</small></span>' for s in SECTORS)
+    chips = '<button type="button" class="chip on" data-f="" aria-pressed="true">All</button>' + "".join(
+        f'<button type="button" class="chip" data-f="{s}" aria-pressed="false">{s} <small>{sum(1 for p in P if p["sector"] == s)}</small></button>' for s in SECTORS)
     grid = "".join(pcard(p, r) for p in P)
     body = f"""
 <header class="phead" style="background-image:url(img/projects/edgewood/00.jpg)"><div class="wrap">
@@ -401,18 +482,20 @@ def portfolio():
 </div></header>
 {map_block()}
 <section style="padding-top:60px" id="all"><div class="wrap">
-  <div class="ptools"><div class="filters">{chips}</div><input class="search" placeholder="Search a project or city" oninput="filterProjects()"></div>
-  <p class="count"><b id="cnt">{len(P)}</b> projects</p>
+  <div class="ptools"><div class="filters" role="group" aria-label="Filter projects by sector">{chips}</div><input class="search" type="search" aria-label="Search projects by name or city" placeholder="Search a project or city" autocomplete="off"></div>
+  <p class="count" aria-live="polite"><b id="cnt">{len(P)}</b> projects</p>
+  <p class="noresult" id="none" hidden>No project matches this search. <button type="button" class="linkbtn" id="showall">Show all</button></p>
   <div class="pall">{grid}</div>
 </div></section>
 {cta_block(r)}"""
-    write("portfolio.html", page("portfolio.html", "Portfolio | CFS Designs US", body, active="portfolio.html"))
+    write("portfolio.html", page("portfolio.html", "Portfolio | CFS Designs US", body, active="portfolio.html", image="img/projects/edgewood/00.jpg",
+                                 desc=f"{len(P)} rainscreen facade projects by CFS Designs US, with photos and a project map: residential, commercial, education, healthcare and public buildings."))
 
 
 def project(i, p):
     r = "../"
     prev, nxt = P[i - 1], P[(i + 1) % len(P)]
-    gallery = "".join(f'<a class="g" href="{r}{full(f)}" data-i="{k}"><img loading="lazy" src="{r}{f}" alt="{E(p["name"])}, photo {k+1}"></a>' for k, f in enumerate(p["files"]))
+    gallery = "".join(f'<a class="g" href="{r}{full(f)}" data-i="{k}"><img loading="lazy" decoding="async" src="{r}{f}" alt="{E(p["name"])}, photo {k+1}"{wh(f)}></a>' for k, f in enumerate(p["files"]))
     more = [q for q in P if p["sector"] and q["sector"] == p["sector"] and q["slug"] != p["slug"]][:3]
     body = f"""
 <header class="phead tall" style="background-image:url({r}{p['files'][0]})"><div class="wrap">
@@ -433,7 +516,8 @@ def project(i, p):
   {'<h3 class="more">More ' + E(p['sector'].lower()) + ' projects</h3><div class="pall three">' + ''.join(pcard(q, r) for q in more) + '</div>' if more else ''}
 </div></section>
 <div class="lb" onclick="lbClose(event)"><button class="lbx" aria-label="Close">&times;</button><button class="lbp" aria-label="Previous">&lsaquo;</button><img alt=""><button class="lbn" aria-label="Next">&rsaquo;</button><span class="lbc"></span></div>"""
-    write(f"projects/{p['slug']}.html", page(f"projects/{p['slug']}.html", f"{p['name']} | CFS Designs US", body, desc=p["desc"][:150], active="portfolio.html"))
+    write(f"projects/{p['slug']}.html", page(f"projects/{p['slug']}.html", f"{p['name']} | CFS Designs US", body, active="portfolio.html", image=p["files"][0],
+                                               desc=short(p["desc"]) or f"{p['name']}, {p['loc']}: a facade project by CFS Designs US."))
 
 
 def services():
@@ -447,7 +531,8 @@ def services():
 </div></header>
 <section><div class="wrap svcs">{blocks}</div></section>
 {cta_block(r)}"""
-    write("services.html", page("services.html", "Services | CFS Designs US", body, active="services.html"))
+    write("services.html", page("services.html", "Services | CFS Designs US", body, active="services.html", image="img/site/factory.jpg",
+                                desc="Shop drawings, engineering and design assistance, fabrication, rainscreen subconstruction, flashing and bending, and distribution: one partner for the whole rainscreen."))
 
 
 def materials():
@@ -489,18 +574,20 @@ def materials():
     <p class="sub">Colors look different on screen. Tell us the material and the color you are considering, and we will send you a sample.</p>
   </div>
   <form class="form" onsubmit="return demoSubmit(this)">
-    <input class="f" required placeholder="Name and company">
-    <input class="f" required placeholder="Email or phone">
-    <select class="f" required><option value="">Material</option><option>ACM</option><option>Fiber cement</option><option>HPL</option><option>Flashing / metal</option></select>
-    <input class="f" placeholder="Manufacturer and color, e.g. Alucobond Classic Bronze">
-    <input class="f" placeholder="Project name and city">
-    <input class="f" required placeholder="Shipping address">
+    <label class="fl"><span>Name and company</span><input class="f" name="name" autocomplete="name" required></label>
+    <label class="fl"><span>Email</span><input class="f" type="email" name="email" autocomplete="email" required></label>
+    <label class="fl"><span>Phone <small>(optional)</small></span><input class="f" type="tel" name="phone" autocomplete="tel"></label>
+    <label class="fl"><span>Material</span><select class="f" name="material" required><option value="">Choose a material</option><option>ACM</option><option>Fiber cement</option><option>HPL</option><option>Flashing / metal</option></select></label>
+    <label class="fl"><span>Manufacturer and color <small>(optional)</small></span><input class="f" name="color" placeholder="e.g. Alucobond Classic Bronze"></label>
+    <label class="fl"><span>Project name and city <small>(optional)</small></span><input class="f" name="project"></label>
+    <label class="fl"><span>Shipping address</span><input class="f" name="address" autocomplete="street-address" required></label>
     <button class="btn" type="submit">Request samples &rarr;</button>
     <p class="demo-note" hidden>Preview only: nothing was sent. On the live site this request reaches our team.</p>
   </form>
 </div></section>
 {cta_block(r)}"""
-    write("materials.html", page("materials.html", "Materials | CFS Designs US", body, active="materials.html"))
+    write("materials.html", page("materials.html", "Materials | CFS Designs US", body, active="materials.html", image="img/projects/wmata/00.jpg",
+                                 desc="ACM, fiber cement, high pressure laminate (HPL) and break metal flashings from market leaders, with testing reports and samples on request."))
 
 
 def tracking():
@@ -524,13 +611,14 @@ def tracking():
 </div></section>
 {tracker_block(r).replace('Try the demo &rarr;', 'How it works').replace('href="tracking.html"', 'href="#top"')}
 """
-    write("tracking.html", page("tracking.html", "Track a delivery | CFS Designs US", body, active="tracking.html"))
+    write("tracking.html", page("tracking.html", "Track a delivery | CFS Designs US", body, active="tracking.html", image="img/site/trucks.jpg",
+                                desc="Follow your CFS delivery live: scan the QR code on your pallets or packing list, or ask your CFS project manager for the private link of your Job."))
 
 
 def about():
     r = ""
     body = f"""
-<header class="phead tall" style="background-image:url(video/drone-poster.jpg)"><video class="bgv" autoplay muted loop playsinline preload="metadata" poster="video/drone-poster.jpg"><source src="video/drone-loop.mp4" type="video/mp4"></video><div class="wrap">
+<header class="phead tall" style="background-image:url(video/drone-poster.jpg)">{bg_video(r)}<div class="wrap">
   <div class="eyebrow">About us</div><h1>Since 2017, building the East Coast's facades.</h1>
 </div></header>
 <section><div class="wrap about">
@@ -543,11 +631,12 @@ def about():
 </div></section>
 <div class="stats"><div class="wrap">
   <div class="stat"><b>2017</b><span>Founded</span></div><div class="stat"><b>100,000</b><span>sq ft facility</span></div>
-  <div class="stat"><b>100+</b><span>years of combined expertise</span></div><div class="stat"><div class="members big"><a class="mlogo" href="https://www.rainscreenassociation.org/" target="_blank" rel="noopener"><img src="img/site/raina.png" alt="RAINA, Rainscreen Association in North America"></a><a class="mlogo" href="https://www.metalconstruction.org/" target="_blank" rel="noopener"><img src="img/site/mca.png" alt="MCA, Metal Construction Association"></a></div><span>Industry memberships</span></div>
+  <div class="stat"><b>100+</b><span>years of combined expertise</span></div><div class="stat"><div class="members big"><a class="mlogo" href="https://www.rainscreenassociation.org/" target="_blank" rel="noopener"><img src="img/site/raina.png" alt="RAINA, Rainscreen Association in North America"{wh("img/site/raina.png")}></a><a class="mlogo" href="https://www.metalconstruction.org/" target="_blank" rel="noopener"><img src="img/site/mca.png" alt="MCA, Metal Construction Association"{wh("img/site/mca.png")}></a></div><span>Industry memberships</span></div>
 </div></div>
 {factory_block(r)}
 {cta_block(r)}"""
-    write("about.html", page("about.html", "About | CFS Designs US", body, active="about.html"))
+    write("about.html", page("about.html", "About | CFS Designs US", body, active="about.html", image="video/drone-poster.jpg",
+                             desc="Since 2017, CFS Designs US has fabricated ACM, fiber cement and miscellaneous metal facades for the East Coast from a 100,000 square foot facility in Fredericksburg, Virginia."))
 
 
 FAQ = [
@@ -587,7 +676,8 @@ def contact():
   <div class="ctabox solo">{quote_form()}</div>
 </div></section>
 {faq_block()}"""
-    write("contact.html", page("contact.html", "Contact | CFS Designs US", body, active="contact.html"))
+    write("contact.html", page("contact.html", "Contact | CFS Designs US", body, active="contact.html", image="img/projects/gmu/00.jpg",
+                               desc="Request a quote from CFS Designs US: send drawings or a panel list. Fredericksburg, Virginia, (540) 424-8623, Monday to Friday, 7:00 am to 3:30 pm."))
 
 
 def section_svg(kind):
@@ -634,7 +724,7 @@ def section_svg(kind):
         parts.append(f'<text x="330" y="150" fill="#fff" font-size="15">Fiber cement panel</text><path d="M165 150 L320 150" stroke="{line}" stroke-dasharray="4 4"/>')
         parts.append(f'<text x="330" y="215" fill="#fff" font-size="15">Ventilated cavity behind</text><path d="M120 215 L320 215" stroke="{line}" stroke-dasharray="4 4"/>')
     parts.append(f'<text x="530" y="285" fill="#5c6773" font-size="10" text-anchor="end">Illustrative section, not to scale</text>')
-    return '<svg viewBox="0 0 560 300" role="img" font-family="Inter,sans-serif">' + "".join(parts) + "</svg>"
+    return '<svg viewBox="0 0 560 300" role="img" aria-label="Illustrative section of the system" font-family="system-ui,sans-serif">' + "".join(parts) + "</svg>"
 
 
 SYSTEMS = [
@@ -668,7 +758,8 @@ def systems():
   <div class="syss">{blocks}</div>
 </div></section>
 {cta_block(r)}"""
-    write("systems.html", page("systems.html", "CFS Systems | CFS Designs US", body, active="systems.html"))
+    write("systems.html", page("systems.html", "CFS Systems | CFS Designs US", body, active="systems.html", image="img/projects/gmu/00.jpg",
+                               desc="Four CFS rainscreen systems for ACM and fiber cement: CFS 3000, 4000, 5000 and 6000, engineered, tested and fabricated by CFS Designs US."))
 
 
 def careers():
@@ -690,11 +781,31 @@ def careers():
   <div class="aimg" style="background-image:url(img/site/drawings.jpg)"></div>
 </div></section>
 """
-    write("careers.html", page("careers.html", "Careers | CFS Designs US", body, active="careers.html"))
+    write("careers.html", page("careers.html", "Careers | CFS Designs US", body, active="careers.html", image="img/site/drawings.jpg",
+                               desc="Careers at CFS Designs US in Fredericksburg, Virginia: we are hiring Sales Representatives. See our openings on LinkedIn."))
 
 
-if __name__ == "__main__":
+def seo_files():
+    """robots.txt and sitemap.xml, both from the PREVIEW flag: closed while it is a preview, open at go-live."""
+    sitemap = os.path.join(ROOT, "sitemap.xml")
+    if PREVIEW:
+        write("robots.txt", "User-agent: *\nDisallow: /\n")
+        if os.path.exists(sitemap):
+            os.remove(sitemap)
+        return
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    urls = "".join(f"<url><loc>{SITE_URL}/{'' if path == 'index.html' else path}</loc></url>\n" for path, index in PAGES if index)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+
+
+def build_all():
+    del PAGES[:]
     home(); portfolio(); services(); systems(); materials(); tracking(); about(); contact(); careers()
     for i, p in enumerate(P):
         project(i, p)
-    print("built", 9 + len(P), "pages")
+    seo_files()
+    return len(PAGES)
+
+
+if __name__ == "__main__":
+    print("built", build_all(), "pages")
