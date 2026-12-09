@@ -25,10 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: Save the Jobs map sent by the database
@@ -40,12 +40,15 @@ jobs:
           python3 - <<'PY'
           import json, os, re
           raw = json.loads(os.environ["JOBS"] or "[]")
+          test_city = re.compile(r"\b(?:test|teste|testing|demo|example|sample)\b", re.I)  # same rule as tools/jobs_map.py is_test
+          test_name = re.compile(r"^\W*(?:test|teste|testing|demo|example|sample|zzz+|do not use)\b", re.I)
           keep = []
           for j in raw if isinstance(raw, list) else []:
               if not isinstance(j, dict):
                   continue
               row = {k: (str(j[k])[:160] if j.get(k) is not None else None) for k in ("name", "city", "state", "zip", "site")}
-              if row["name"] and row["city"] and row["state"] and re.fullmatch(r"[A-Z]{2}", row["state"]):
+              if row["name"] and row["city"] and row["state"] and re.fullmatch(r"[A-Z]{2}", row["state"]) \
+                      and not test_city.search(row["city"]) and not test_name.search(row["name"]):
                   keep.append(row)
           json.dump(keep, open(os.path.join(os.environ["RUNNER_TEMP"], "jobs-raw.json"), "w"))
           PY
@@ -53,7 +56,7 @@ jobs:
           if [ "$SHOW_JOB_NAMES" = "true" ]; then names="--names"; else names=""; fi
           python3 tools/jobs_map.py "$RUNNER_TEMP/jobs-raw.json" $names
       - name: Install photo tools
-        run: pip install --quiet opencv-python-headless numpy pillow pillow-heif
+        run: pip install --quiet opencv-python-headless==5.1.0.95 numpy==2.5.5 pillow==13.0.0 pillow-heif==1.9.0
       - name: Import projects from CFS Core
         run: python3 tools/import_content.py
       - name: Build pages

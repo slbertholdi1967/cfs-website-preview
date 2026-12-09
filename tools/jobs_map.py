@@ -6,6 +6,7 @@ The database sends every Job (name, city, state, ZIP, address code). This turns 
 - A place that is already a portfolio project in the same city ("Wardman Park" / "Wardman Park Redevelopment") is
   left out, because the project is on the map with its photos.
 - City spelling typed in CFS Jobs is fixed (CITY_ALIAS).
+- Test Jobs and test cities ("Test City, NC", "TEST - do not use") are dropped (is_test): the map is public.
 Only city, state and ZIP are written to data/jobs-map.json; the place name is written only with --names
 (GitHub variable SHOW_JOB_NAMES = true), because this repository is public.
 
@@ -25,6 +26,15 @@ CITY_ALIAS = {
 
 SCOPE = re.compile(r"(?:[\s(\-/]+(?:acm(?: only)?|bending|nichiha|atas|fabrication|sub|panels?|flashings?|hpl|fc|"
                    r"fiber cement|metal|metals)\)?)+\s*$", re.I)
+
+
+TEST_CITY = re.compile(r"\b(?:test|teste|testing|demo|example|sample)\b", re.I)
+TEST_NAME = re.compile(r"^\W*(?:test|teste|testing|demo|example|sample|zzz+|do not use)\b", re.I)
+
+
+def is_test(name, city):
+    """A Job made to try the system, not a building: the city has a test word, or the name starts with one."""
+    return bool(TEST_CITY.search(city or "") or TEST_NAME.search(name or ""))
 
 
 def words(t):
@@ -54,6 +64,8 @@ def same_place(a, b):
 def places(raw, portfolio):
     groups = OrderedDict()
     for j in raw:
+        if is_test(j.get("name"), j.get("city")):
+            continue
         loc = CITY_ALIAS.get(f'{j["city"]}, {j["state"]}', f'{j["city"]}, {j["state"]}')
         key = (loc, j.get("site") or "name:" + " ".join(words(SCOPE.sub("", j["name"]))))
         g = groups.setdefault(key, {"names": [], "loc": loc, "zip": j.get("zip")})
