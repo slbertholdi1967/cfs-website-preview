@@ -1,0 +1,19 @@
+# GitHub Pages publishes this repository from the branch root. This file keeps the internal working files out of the
+# public website: only the pages, css, js, img, video and downloads are served. Nothing here changes the pages.
+# (When Pages "Source" is "GitHub Actions", .github/workflows/deploy-pages.yml publishes a fixed list of public files
+# instead and this file is not used.)
+exclude:
+  - "*.md"
+  - "*.py"
+  - "*.yml"
+  - docs
+  - tools
+  - data
+  - content
+  - .github
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+plugins: []

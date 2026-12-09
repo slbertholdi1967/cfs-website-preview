@@ -1,0 +1,74 @@
+# Publishes ONLY the public website files (pages, css, js, img, video, downloads) to GitHub Pages, so the internal
+# working files of this repository (notes, docs, tools, data, build.py) are never served on the website address.
+#
+# It does nothing until GitHub Pages is switched to it, once, by the owner:
+#   github.com/slbertholdi1967/cfs-website-preview > Settings > Pages > Build and deployment > Source: "GitHub Actions"
+# Until then Pages keeps publishing from the branch and _config.yml keeps the internal files out.
+name: Deploy public website
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Publish content from CFS Core"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      source: ${{ steps.src.outputs.source }}
+    steps:
+      - name: Is Pages set to "GitHub Actions"?
+        id: src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || echo unknown)
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          if [ "$source" != "workflow" ]; then
+            echo "::notice::Pages source is '$source', not 'GitHub Actions': nothing to deploy here (the branch is published, _config.yml hides the internal files)."
+          fi
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.source == 'workflow' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - name: Collect the public files (fixed list)
+        run: |
+          mkdir _site
+          cp ./*.html CNAME robots.txt _site/
+          if [ -f sitemap.xml ]; then cp sitemap.xml _site/; fi
+          cp -r css js img video downloads projects _site/
+          # Safety net: stop if anything internal got in.
+          bad=$(find _site -type f \( -name "*.md" -o -name "*.py" -o -name "*.yml" -o -name "*.xlsx" -o -name "*.json" \) | head -5)
+          if [ -n "$bad" ]; then echo "::error::Internal files in the public site: $bad"; exit 1; fi
+          if grep -rIil "claude" _site; then echo "::error::The word must not show on the public site (files listed above)"; exit 1; fi
+          du -sh _site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
