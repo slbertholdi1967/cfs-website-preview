@@ -42,3 +42,10 @@ himself would write it, in the first person, ready for him to send. The same rul
 - "Claude" never shows anywhere the company, customers or suppliers see (owner, Dec 8 2026): no claude.ai links, no
   name in files, PDFs, emails or pages. A page for the company is hosted on a CFS address (for example a file in
   `public/` of CFS Core: core.apps.cfsdesignsus.com/<name>.html), never as a claude.ai artifact.
+
+## Golden rule: every change is seen before the owner publishes (owner, Dec 11 2026)
+
+Owner: "eu achei que você sempre conferia as alterações" / "que isso valha para tudo". Nothing goes to the owner to
+publish until the changed screen, dialog, PDF or email was seen working: in the browser as the test user, or, when the
+test sign-in fails, the same component rendered on its own with made-up data and looked at (screenshot). Automated
+tests alone are not proof. If neither is possible, say so BEFORE asking him to publish, never after.
