@@ -49,3 +49,11 @@ Owner: "eu achei que você sempre conferia as alterações" / "que isso valha pa
 publish until the changed screen, dialog, PDF or email was seen working: in the browser as the test user, or, when the
 test sign-in fails, the same component rendered on its own with made-up data and looked at (screenshot). Automated
 tests alone are not proof. If neither is possible, say so BEFORE asking him to publish, never after.
+
+## Golden rule: every fact in a message is checked before the owner sends it (owner, Dec 15 2026)
+
+Owner: "sempre tarde demais, tudo isso tem que ser visto antes de eu mandar a mensagem". Before giving the owner a
+message, email or answer that states a fact (who did what, when, how many), check it in EVERY place that records it:
+the row itself AND the history / Activity Log / audit tables (pt_panel_history, pt_audit, inv movements, created_by /
+updated_by names). An empty field is not "unknown" until the history was read. Never write "we don't know" or ask
+someone a question the system can already answer.
