@@ -57,3 +57,13 @@ message, email or answer that states a fact (who did what, when, how many), chec
 the row itself AND the history / Activity Log / audit tables (pt_panel_history, pt_audit, inv movements, created_by /
 updated_by names). An empty field is not "unknown" until the history was read. Never write "we don't know" or ask
 someone a question the system can already answer.
+
+## Golden rule: every question sent is followed up (owner, Dec 16 2026, 337=a)
+
+Owner: "e quando é que você iria me lembrar disso?" (Forrest never answered the 2026-55-01 quantities question of Dec 8).
+Every question the owner sends to someone (supplier, project manager, customer, employee) is checked 2 working days
+later; if nobody answered, he is told, with a short follow-up text to send. The same rule is in every project of the owner.
+
+- A scheduled task on his account runs this every weekday at 8:37 AM ET ("Unanswered questions (2 working days)"):
+  it reads his Sent Items, looks for the answers and reports only what is still waiting. It only reads.
+- When a session drafts a question for him or he says he sent one, it also says when it will be checked.
