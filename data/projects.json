@@ -1,5 +1,26 @@
 [
  {
+  "slug": "lbj-hospital-expansion",
+  "name": "LBJ Hospital Expansion",
+  "loc": "Houston, TX",
+  "desc": "CFS Designs US fabricated the ACM facade package for the LBJ Hospital expansion in Houston, Texas. The new building features ALUCOBOND® 4 mm panels in three shades of Salmon Terra Cotta with McNair Charcoal accents, supplied with the aluminum flashing and the extrusions, clips and tubes of the panel system.",
+  "files": [
+   "img/projects/lbj-hospital-expansion/00.jpg",
+   "img/projects/lbj-hospital-expansion/01.jpg",
+   "img/projects/lbj-hospital-expansion/02.jpg",
+   "img/projects/lbj-hospital-expansion/03.jpg",
+   "img/projects/lbj-hospital-expansion/04.jpg",
+   "img/projects/lbj-hospital-expansion/05.jpg",
+   "img/projects/lbj-hospital-expansion/06.jpg",
+   "img/projects/lbj-hospital-expansion/07.jpg",
+   "img/projects/lbj-hospital-expansion/08.jpg",
+   "img/projects/lbj-hospital-expansion/09.jpg",
+   "img/projects/lbj-hospital-expansion/10.jpg"
+  ],
+  "sector": "Healthcare",
+  "system": null
+ },
+ {
   "slug": "wardman",
   "name": "Wardman Park Redevelopment",
   "loc": "Washington, DC",
