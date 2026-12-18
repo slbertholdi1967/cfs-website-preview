@@ -109,3 +109,8 @@ Every page is `noindex`, `robots.txt` blocks everything, the footer says "Previe
    also drives noindex, robots.txt and sitemap.xml (item 8: only the flag changes at go-live); contact and sample
    forms have labels, Email and Phone apart, and a working drop area (still demos); the background film loads only
    on screens of 700 px or wider without Save-Data; system font (no Inter file in the repo). Left: photos to WebP.
+
+- Dec 18 2026: LBJ Hospital Expansion (Job 2025-13, Houston, TX) added straight to data/projects.json with 11 enhanced
+  photos (materials from CFS Inventory: ALUCOBOND 4 mm Salmon Terra Cotta x3 shades + McNair Charcoal). The first 23
+  WhatsApp photos (pavilion with teal canopy, "Skyline Cafe") looked like another job and were not used. Pending: owner
+  runs LBJ_Website_Project_SQL_for_approval.sql so CFS Core keeps the project on its next publish.
