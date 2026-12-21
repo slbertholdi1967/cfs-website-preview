@@ -1,0 +1,965 @@
+{
+ "version": 1,
+ "max_length": 2000,
+ "pages": [
+  {
+   "key": "home",
+   "name": "Home",
+   "url": "index.html",
+   "sections": [
+    {
+     "key": "home.hero",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "home.hero.title",
+       "label": "Title",
+       "default": "Rainscreen facades,",
+       "long": false
+      },
+      {
+       "key": "home.hero.title_blue",
+       "label": "Title, blue part",
+       "default": "from drawing to delivery.",
+       "long": false
+      },
+      {
+       "key": "home.hero.lead",
+       "label": "Text under the title",
+       "default": "Shop drawings, engineering, fabrication, subframing, flashing and distribution. One partner, one 100,000 sq ft facility in Fredericksburg, Virginia, and every pallet tracked to your jobsite.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "home.paths",
+     "name": "What are you looking for?",
+     "texts": [
+      {
+       "key": "home.paths.heading",
+       "label": "Heading",
+       "default": "What are you looking for?",
+       "long": false
+      },
+      {
+       "key": "home.paths.p1_for",
+       "label": "Column 1, for whom",
+       "default": "For architects & engineers",
+       "long": false
+      },
+      {
+       "key": "home.paths.p1_title",
+       "label": "Column 1, title",
+       "default": "Specify with confidence.",
+       "long": false
+      },
+      {
+       "key": "home.paths.p2_for",
+       "label": "Column 2, for whom",
+       "default": "For general contractors",
+       "long": false
+      },
+      {
+       "key": "home.paths.p2_title",
+       "label": "Column 2, title",
+       "default": "Clear quotes, on schedule.",
+       "long": false
+      },
+      {
+       "key": "home.paths.p3_for",
+       "label": "Column 3, for whom",
+       "default": "For installers",
+       "long": false
+      },
+      {
+       "key": "home.paths.p3_title",
+       "label": "Column 3, title",
+       "default": "We supply. You install.",
+       "long": false
+      },
+      {
+       "key": "home.paths.p3_note",
+       "label": "Column 3, note",
+       "default": "CFS does not install. We work for installers, never against them.",
+       "long": false
+      }
+     ]
+    },
+    {
+     "key": "home.services",
+     "name": "One-stop shop",
+     "texts": [
+      {
+       "key": "home.services.heading",
+       "label": "Heading",
+       "default": "Everything your facade needs, under one roof.",
+       "long": false
+      },
+      {
+       "key": "home.services.sub",
+       "label": "Text under the heading",
+       "default": "From the first sketch to the last pallet on site, one team owns the details, so your crew installs instead of chasing parts.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "home.how",
+     "name": "How we work",
+     "texts": [
+      {
+       "key": "home.how.heading",
+       "label": "Heading",
+       "default": "From shop drawing to signed delivery.",
+       "long": false
+      },
+      {
+       "key": "home.how.sub",
+       "label": "Text under the heading",
+       "default": "Every panel has an ID. Every step is recorded. Nothing is guessed.",
+       "long": false
+      },
+      {
+       "key": "home.how.s1_title",
+       "label": "Step 1, title",
+       "default": "Plan",
+       "long": false
+      },
+      {
+       "key": "home.how.s1_text",
+       "label": "Step 1, text",
+       "default": "Your drawings become a panel list, checked line by line before anything is cut.",
+       "long": true
+      },
+      {
+       "key": "home.how.s2_title",
+       "label": "Step 2, title",
+       "default": "Fabricate",
+       "long": false
+      },
+      {
+       "key": "home.how.s2_text",
+       "label": "Step 2, text",
+       "default": "Routing and bending in our own factory, each piece scanned as it is finished.",
+       "long": true
+      },
+      {
+       "key": "home.how.s3_title",
+       "label": "Step 3, title",
+       "default": "Pack",
+       "long": false
+      },
+      {
+       "key": "home.how.s3_text",
+       "label": "Step 3, text",
+       "default": "Pallets built by area and elevation, with a QR code and a packing list.",
+       "long": true
+      },
+      {
+       "key": "home.how.s4_title",
+       "label": "Step 4, title",
+       "default": "Load",
+       "long": false
+      },
+      {
+       "key": "home.how.s4_text",
+       "label": "Step 4, text",
+       "default": "Photos and the driver's signature at loading, sent to you automatically.",
+       "long": true
+      },
+      {
+       "key": "home.how.s5_title",
+       "label": "Step 5, title",
+       "default": "Deliver",
+       "long": false
+      },
+      {
+       "key": "home.how.s5_text",
+       "label": "Step 5, text",
+       "default": "Proof of Delivery with photos, signature and time, the moment it arrives.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "home.tracker",
+     "name": "Live tracking (also on the Tracking page)",
+     "texts": [
+      {
+       "key": "home.tracker.heading",
+       "label": "Heading",
+       "default": "Know where your facade is. Always.",
+       "long": false
+      },
+      {
+       "key": "home.tracker.sub",
+       "label": "Text under the heading",
+       "default": "Every Job gets its own live page. Your project manager sees what is cut, what is packed, what is on the truck and what was delivered, with photos and signatures.",
+       "long": true
+      },
+      {
+       "key": "home.tracker.f1",
+       "label": "Point 1",
+       "default": "Live status of every pallet, from the factory floor to your site.",
+       "long": false
+      },
+      {
+       "key": "home.tracker.f2",
+       "label": "Point 2",
+       "default": "Proof of Loading and Proof of Delivery by email, with photos.",
+       "long": false
+      },
+      {
+       "key": "home.tracker.f3",
+       "label": "Point 3",
+       "default": "Delivery date confirmations before the truck leaves.",
+       "long": false
+      },
+      {
+       "key": "home.tracker.f4",
+       "label": "Point 4",
+       "default": "One link for the whole Job. No account, no app to install.",
+       "long": false
+      }
+     ]
+    },
+    {
+     "key": "home.portfolio",
+     "name": "Portfolio",
+     "texts": [
+      {
+       "key": "home.portfolio.heading",
+       "label": "Heading",
+       "default": "Buildings we are proud of.",
+       "long": false
+      }
+     ]
+    },
+    {
+     "key": "home.factory",
+     "name": "Our facility (also on the About page)",
+     "texts": [
+      {
+       "key": "home.factory.heading",
+       "label": "Heading",
+       "default": "100,000 square feet in Fredericksburg, Virginia.",
+       "long": false
+      },
+      {
+       "key": "home.factory.sub",
+       "label": "Text under the heading",
+       "default": "Fabrication, bending, warehouse and loading docks on one campus, so every facade leaves complete and on time.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "home.cta",
+     "name": "Request a quote box (bottom of most pages)",
+     "texts": [
+      {
+       "key": "home.cta.heading",
+       "label": "Heading",
+       "default": "Send us your drawings. Get a clear quote.",
+       "long": false
+      },
+      {
+       "key": "home.cta.text",
+       "label": "Text",
+       "default": "Upload plans or a panel list and tell us your schedule. A real person from our team answers you, Monday to Friday, 7:00 am to 3:30 pm.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "services",
+   "name": "Services",
+   "url": "services.html",
+   "sections": [
+    {
+     "key": "services.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "services.top.title",
+       "label": "Title",
+       "default": "One partner for the whole rainscreen.",
+       "long": false
+      },
+      {
+       "key": "services.top.lead",
+       "label": "Text under the title",
+       "default": "Our one-stop shop model supports your team from the first drawing to the last pallet on site.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "services.list",
+     "name": "The six services (the first sentence also shows on the Home page)",
+     "texts": [
+      {
+       "key": "services.list.drawings_title",
+       "label": "Shop Drawings, title",
+       "default": "Shop Drawings",
+       "long": false
+      },
+      {
+       "key": "services.list.drawings_text",
+       "label": "Shop Drawings, text",
+       "default": "We do not just build beautiful facades, we build success from the start. Our in-house team creates meticulous shop drawings, so every detail of your metal panel or fiber cement project is clear, precise and efficient. That means fewer errors, smoother construction, and a project that stays on schedule and on budget.",
+       "long": true
+      },
+      {
+       "key": "services.list.engineering_title",
+       "label": "Engineering, title",
+       "default": "Engineering & Design Assistance",
+       "long": false
+      },
+      {
+       "key": "services.list.engineering_text",
+       "label": "Engineering, text",
+       "default": "Engineers, architects and draftsmen with over 100 years of combined construction expertise help you shape the design and make it buildable, from the first concept to the final detail.",
+       "long": true
+      },
+      {
+       "key": "services.list.fabrication_title",
+       "label": "Fabrication, title",
+       "default": "Fabrication",
+       "long": false
+      },
+      {
+       "key": "services.list.fabrication_text",
+       "label": "Fabrication, text",
+       "default": "We combine technology with craftsmanship to deliver stunning, durable metal panel and fiber cement facades. Our in-house fabrication ensures the highest quality and unmatched lead times, while our team works with you to achieve your design vision.",
+       "long": true
+      },
+      {
+       "key": "services.list.subconstruction_title",
+       "label": "Subconstruction, title",
+       "default": "Rainscreen Subconstruction",
+       "long": false
+      },
+      {
+       "key": "services.list.subconstruction_text",
+       "label": "Subconstruction, text",
+       "default": "The tested subframe systems behind the facade: fabricated and supplied with the panels, so the whole rainscreen comes from one partner.",
+       "long": true
+      },
+      {
+       "key": "services.list.bending_title",
+       "label": "Flashing & Bending, title",
+       "default": "Flashing & Bending",
+       "long": false
+      },
+      {
+       "key": "services.list.bending_text",
+       "label": "Flashing & Bending, text",
+       "default": "Copings, flashings and trims bent to profile on our own brakes, labeled by Job and packed with the panels they belong to.",
+       "long": true
+      },
+      {
+       "key": "services.list.distribution_title",
+       "label": "Distribution, title",
+       "default": "Distribution",
+       "long": false
+      },
+      {
+       "key": "services.list.distribution_text",
+       "label": "Distribution, text",
+       "default": "High quality interior and exterior products from market leaders around the world, packed by area and delivered on schedule, every pallet tracked.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "systems",
+   "name": "CFS Systems",
+   "url": "systems.html",
+   "sections": [
+    {
+     "key": "systems.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "systems.top.title",
+       "label": "Title",
+       "default": "Tested systems. Built by us.",
+       "long": false
+      },
+      {
+       "key": "systems.top.lead",
+       "label": "Text under the title",
+       "default": "Four rainscreen systems for ACM and fiber cement, engineered, tested and fabricated by CFS Designs US.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "systems.list",
+     "name": "The four CFS systems",
+     "texts": [
+      {
+       "key": "systems.list.cfs3000",
+       "label": "CFS 3000, text",
+       "default": "Aluminum composite panels routed and returned into trays, with sealed joints for a crisp, continuous facade line.",
+       "long": true
+      },
+      {
+       "key": "systems.list.cfs4000",
+       "label": "CFS 4000, text",
+       "default": "Aluminum composite panels with open reveals: a rainscreen that drains and ventilates, with clean shadow lines.",
+       "long": true
+      },
+      {
+       "key": "systems.list.cfs5000",
+       "label": "CFS 5000, text",
+       "default": "Fiber cement panels held by concealed anchors on the CFS subframe, for a smooth face with no visible screws.",
+       "long": true
+      },
+      {
+       "key": "systems.list.cfs6000",
+       "label": "CFS 6000, text",
+       "default": "Fiber cement panels fixed with colour-matched face fasteners on the CFS subframe: fast, economical and proven.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "materials",
+   "name": "Materials",
+   "url": "materials.html",
+   "sections": [
+    {
+     "key": "materials.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "materials.top.title",
+       "label": "Title",
+       "default": "Top quality products from market leaders.",
+       "long": false
+      },
+      {
+       "key": "materials.top.lead",
+       "label": "Text under the title",
+       "default": "From break metal trims to complete facade systems, our suppliers give you the best materials for every rainscreen.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "materials.cards",
+     "name": "Materials",
+     "texts": [
+      {
+       "key": "materials.cards.acm_title",
+       "label": "Card 1, title",
+       "default": "ACM",
+       "long": false
+      },
+      {
+       "key": "materials.cards.acm_text",
+       "label": "Card 1, text",
+       "default": "Aluminum composite material panels in custom finishes and colors, routed and folded in-house.",
+       "long": true
+      },
+      {
+       "key": "materials.cards.fc_title",
+       "label": "Card 2, title",
+       "default": "Fiber Cement",
+       "long": false
+      },
+      {
+       "key": "materials.cards.fc_text",
+       "label": "Card 2, text",
+       "default": "Fiber cement panels and planks, cut to size and supplied with the right fastening system.",
+       "long": true
+      },
+      {
+       "key": "materials.cards.hpl_title",
+       "label": "Card 3, title",
+       "default": "High Pressure Laminate (HPL)",
+       "long": false
+      },
+      {
+       "key": "materials.cards.hpl_text",
+       "label": "Card 3, text",
+       "default": "Durable, color-stable HPL facade panels for exterior and interior work.",
+       "long": true
+      },
+      {
+       "key": "materials.cards.metal_title",
+       "label": "Card 4, title",
+       "default": "Flashing & Miscellaneous Metals",
+       "long": false
+      },
+      {
+       "key": "materials.cards.metal_text",
+       "label": "Card 4, text",
+       "default": "Break metal trims, copings and flashings that finish every facade.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "materials.reports",
+     "name": "Testing reports",
+     "texts": [
+      {
+       "key": "materials.reports.heading",
+       "label": "Heading",
+       "default": "Our testing reports.",
+       "long": false
+      },
+      {
+       "key": "materials.reports.sub",
+       "label": "Text under the heading",
+       "default": "CFS systems are tested. Architects and engineers can request each report.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "materials.sus",
+     "name": "Sustainability",
+     "texts": [
+      {
+       "key": "materials.sus.heading",
+       "label": "Heading",
+       "default": "Better walls, less waste.",
+       "long": false
+      },
+      {
+       "key": "materials.sus.sub",
+       "label": "Text under the heading",
+       "default": "A rainscreen is one of the most durable ways to clad a building. Here is how we help your project meet its goals.",
+       "long": true
+      },
+      {
+       "key": "materials.sus.c1_title",
+       "label": "Card 1, title",
+       "default": "Ventilated, insulated walls",
+       "long": false
+      },
+      {
+       "key": "materials.sus.c1_text",
+       "label": "Card 1, text",
+       "default": "A rainscreen keeps the insulation outside the structure and lets the cavity behind the panels drain and dry, which helps the wall manage moisture and energy.",
+       "long": true
+      },
+      {
+       "key": "materials.sus.c2_title",
+       "label": "Card 2, title",
+       "default": "Recyclable materials",
+       "long": false
+      },
+      {
+       "key": "materials.sus.c2_text",
+       "label": "Card 2, text",
+       "default": "Aluminum can be recycled again and again without losing its properties, and the metal in our panels, trims and subframes can be recovered at the end of the building's life.",
+       "long": true
+      },
+      {
+       "key": "materials.sus.c3_title",
+       "label": "Card 3, title",
+       "default": "Documents for your submittals",
+       "long": false
+      },
+      {
+       "key": "materials.sus.c3_text",
+       "label": "Card 3, text",
+       "default": "Ask us for the manufacturer documentation your project needs: Environmental Product Declarations (EPDs), LEED data sheets and recycled content letters.",
+       "long": true
+      },
+      {
+       "key": "materials.sus.c4_title",
+       "label": "Card 4, title",
+       "default": "Close to your jobsite",
+       "long": false
+      },
+      {
+       "key": "materials.sus.c4_text",
+       "label": "Card 4, text",
+       "default": "Fabricated in Fredericksburg, Virginia, a short drive from Washington, DC, Maryland and Northern Virginia, with full pallets packed by area.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "materials.samples",
+     "name": "Samples",
+     "texts": [
+      {
+       "key": "materials.samples.heading",
+       "label": "Heading",
+       "default": "See the real finish.",
+       "long": false
+      },
+      {
+       "key": "materials.samples.sub",
+       "label": "Text under the heading",
+       "default": "Colors look different on screen. Tell us the material and the color you are considering, and we will send you a sample.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "portfolio",
+   "name": "Portfolio",
+   "url": "portfolio.html",
+   "sections": [
+    {
+     "key": "portfolio.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "portfolio.top.lead",
+       "label": "Text under the title",
+       "default": "Residential towers, hospitals, universities, stores and public buildings across the East Coast and beyond.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "portfolio.map",
+     "name": "Map",
+     "texts": [
+      {
+       "key": "portfolio.map.sub",
+       "label": "Text under the map heading",
+       "default": "Tap a city to see what we built there. Blue cities have projects with photos.",
+       "long": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "tracking",
+   "name": "Tracking",
+   "url": "tracking.html",
+   "sections": [
+    {
+     "key": "tracking.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "tracking.top.title",
+       "label": "Title",
+       "default": "Follow your delivery, live.",
+       "long": false
+      },
+      {
+       "key": "tracking.top.lead",
+       "label": "Text under the title",
+       "default": "Everything about your Job is in the QR code on your pallets and packing lists. Scan it with your phone camera and your Job's live page opens. No account, no password.",
+       "long": true
+      },
+      {
+       "key": "tracking.top.w1_title",
+       "label": "Way 1, title",
+       "default": "Scan the QR code",
+       "long": false
+      },
+      {
+       "key": "tracking.top.w1_text",
+       "label": "Way 1, text",
+       "default": "Every CFS pallet and packing list carries the QR code of its Job.",
+       "long": true
+      },
+      {
+       "key": "tracking.top.w2_title",
+       "label": "Way 2, title",
+       "default": "Or ask your project manager",
+       "long": false
+      },
+      {
+       "key": "tracking.top.w2_text",
+       "label": "Way 2, text",
+       "default": "No QR code at hand? Ask your CFS project manager and we send you the private link of your Job by email or text message.",
+       "long": true
+      },
+      {
+       "key": "tracking.top.hint",
+       "label": "Security note",
+       "default": "For your security, a Job can only be opened from its QR code or its private link, never by typing a Job number.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "about",
+   "name": "About",
+   "url": "about.html",
+   "sections": [
+    {
+     "key": "about.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "about.top.title",
+       "label": "Title",
+       "default": "Since 2017, building the East Coast's facades.",
+       "long": false
+      }
+     ]
+    },
+    {
+     "key": "about.story",
+     "name": "Our story",
+     "texts": [
+      {
+       "key": "about.story.p1",
+       "label": "Paragraph 1 (large)",
+       "default": "Since 2017, CFS Designs US has been the premier fabricator of ACM, Fiber Cement, and miscellaneous metal facades for the East Coast. Our 100,000 square foot facility allows us to handle all aspects of fabrication and distribution, ensuring a smooth and efficient experience for our clients.",
+       "long": true
+      },
+      {
+       "key": "about.story.p2",
+       "label": "Paragraph 2",
+       "default": "With a team of engineers, builders, architects, and draftsmen boasting over 100 years of combined construction expertise, we can tackle any project, from assisting with the design phase to flawless execution.",
+       "long": true
+      },
+      {
+       "key": "about.story.p3",
+       "label": "Paragraph 3",
+       "default": "Our vision is to provide design solutions to our clients: high quality interior and exterior products from market leaders around the world, plus shop drawing, engineering and design assistance services. This full spectrum approach brings value that results in lasting relationships.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "contact",
+   "name": "Contact",
+   "url": "contact.html",
+   "sections": [
+    {
+     "key": "contact.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "contact.top.title",
+       "label": "Title",
+       "default": "Let's build your facade.",
+       "long": false
+      }
+     ]
+    },
+    {
+     "key": "contact.quote",
+     "name": "Request a quote",
+     "texts": [
+      {
+       "key": "contact.quote.heading",
+       "label": "Heading",
+       "default": "Request a quote",
+       "long": false
+      },
+      {
+       "key": "contact.quote.sub",
+       "label": "Text under the heading",
+       "default": "Send drawings, a panel list or just an idea. We answer Monday to Friday, 7:00 am to 3:30 pm.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "faq",
+   "name": "FAQ",
+   "url": "contact.html#faq",
+   "sections": [
+    {
+     "key": "faq.top",
+     "name": "Questions and answers",
+     "texts": [
+      {
+       "key": "faq.top.heading",
+       "label": "Heading",
+       "default": "Questions we hear often.",
+       "long": false
+      },
+      {
+       "key": "faq.top.q1",
+       "label": "Question 1",
+       "default": "What do you need to prepare a quote?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a1",
+       "label": "Answer 1",
+       "default": "Architectural drawings, elevations or a panel list, in PDF, DWG or Excel, plus your schedule. If you only have an idea, send it anyway: our team will tell you what is missing.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q2",
+       "label": "Question 2",
+       "default": "Which materials do you work with?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a2",
+       "label": "Answer 2",
+       "default": "Aluminum composite (ACM), fiber cement, high pressure laminate (HPL) and break metal flashings, from manufacturers such as Alucobond, Alpolic, Reynobond, Equitone, Nichiha and Fundermax.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q3",
+       "label": "Question 3",
+       "default": "Do you provide shop drawings and engineering?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a3",
+       "label": "Answer 3",
+       "default": "Yes. Our in-house team prepares the shop drawings and supports the design and engineering, from the first concept to the final detail.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q4",
+       "label": "Question 4",
+       "default": "Are CFS systems tested?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a4",
+       "label": "Answer 4",
+       "default": "Yes. Each CFS system (3000, 4000, 5000 and 6000) has a testing report. Architects and engineers can request it from our team.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q5",
+       "label": "Question 5",
+       "default": "Do you supply the subframe and the flashing too?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a5",
+       "label": "Answer 5",
+       "default": "Yes. Panels, rainscreen subframe and flashings can all come from CFS, packed together by area so your crew has everything it needs.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q6",
+       "label": "Question 6",
+       "default": "Where do you work?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a6",
+       "label": "Answer 6",
+       "default": "We are based in Fredericksburg, Virginia. Our featured projects are in 10 states, from Massachusetts to Texas, with most of them in Washington, DC, Maryland and Virginia.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q7",
+       "label": "Question 7",
+       "default": "How do I follow my delivery?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a7",
+       "label": "Answer 7",
+       "default": "Every Job has its own tracking page. Use the private link we send you or scan the QR code on any CFS pallet to see what is in production, on the truck or delivered.",
+       "long": true
+      },
+      {
+       "key": "faq.top.q8",
+       "label": "Question 8",
+       "default": "When can I reach you?",
+       "long": false
+      },
+      {
+       "key": "faq.top.a8",
+       "label": "Answer 8",
+       "default": "Monday to Friday, 7:00 am to 3:30 pm, at (540) 424-8623 or info@cfsdesignsus.com.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "careers",
+   "name": "Careers",
+   "url": "careers.html",
+   "sections": [
+    {
+     "key": "careers.top",
+     "name": "Top of the page",
+     "texts": [
+      {
+       "key": "careers.top.title",
+       "label": "Title",
+       "default": "Join the team.",
+       "long": false
+      },
+      {
+       "key": "careers.top.lead",
+       "label": "Text under the title",
+       "default": "We are growing. Help us build the East Coast's facades, from drawing to delivery.",
+       "long": true
+      }
+     ]
+    },
+    {
+     "key": "careers.job",
+     "name": "Open position",
+     "texts": [
+      {
+       "key": "careers.job.title",
+       "label": "Position",
+       "default": "Sales Representatives",
+       "long": false
+      },
+      {
+       "key": "careers.job.p1",
+       "label": "Paragraph 1 (large)",
+       "default": "We are looking for new sales professionals to bring CFS rainscreen facades to architects, general contractors and installers.",
+       "long": true
+      },
+      {
+       "key": "careers.job.p2",
+       "label": "Paragraph 2",
+       "default": "You will work with a team of engineers, architects and draftsmen with over 100 years of combined construction expertise, backed by our 100,000 square foot facility in Fredericksburg, Virginia.",
+       "long": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "footer",
+   "name": "Footer",
+   "url": "index.html",
+   "sections": [
+    {
+     "key": "footer.main",
+     "name": "Footer (every page)",
+     "texts": [
+      {
+       "key": "footer.main.tagline",
+       "label": "Line under the logo",
+       "default": "Your one-stop shop for rainscreen facades.",
+       "long": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

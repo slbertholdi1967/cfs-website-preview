@@ -16,6 +16,19 @@ PAGES = []  # (path, in sitemap) of every page written, for sitemap.xml
 FOOTER_NOTE = "Preview of the new website &middot; not public" if PREVIEW else "Developed by Sergio Bertholdi"
 P = json.load(open(os.path.join(ROOT, "data/projects.json")))
 E = html.escape
+# Texts changed in CFS Core ("Website texts" screen): content/texts.json overrides the defaults in site_texts.py.
+import site_texts
+TEXT_OVERRIDES, TEXT_SKIPPED = site_texts.load_overrides(os.path.join(ROOT, "content/texts.json"))
+
+
+def raw_text(key):
+    """A website text as plain text: the text saved in CFS Core, or the default. Escape it before use (or use t)."""
+    return TEXT_OVERRIDES.get(key, site_texts.DEFAULTS[key])
+
+
+def t(key):
+    """A website text, HTML-escaped: the text saved in CFS Core, or the default."""
+    return E(raw_text(key))
 
 SECTOR = {
     "wardman": "Residential", "225": "Residential", "pike": "Mixed use", "cultural": "Mixed use", "gmu": "Education",
@@ -138,7 +151,7 @@ def page(path, title, body, desc="", active="", image="img/site/hero.jpg", index
 {body}
 </main>
 <footer><div class="wrap">
-  <div><a href="{r}index.html" aria-label="CFS Designs US home">{logo}</a><p>Your one-stop shop for rainscreen facades.<br>5109 Commonwealth Dr<br>Fredericksburg, VA 22407</p><div class="members"><span>Member of</span><a class="mlogo" href="https://rainscreenassociation.org/" target="_blank" rel="noopener"><img src="{r}img/site/raina.png" alt="RAINA, Rainscreen Association in North America"{wh("img/site/raina.png")}></a><a class="mlogo" href="https://www.metalconstruction.org/" target="_blank" rel="noopener"><img src="{r}img/site/mca.png" alt="MCA, Metal Construction Association"{wh("img/site/mca.png")}></a></div><a class="social" href="https://www.linkedin.com/company/33312311/" target="_blank" rel="noopener" aria-label="CFS Designs US on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
+  <div><a href="{r}index.html" aria-label="CFS Designs US home">{logo}</a><p>{t('footer.main.tagline')}<br>5109 Commonwealth Dr<br>Fredericksburg, VA 22407</p><div class="members"><span>Member of</span><a class="mlogo" href="https://rainscreenassociation.org/" target="_blank" rel="noopener"><img src="{r}img/site/raina.png" alt="RAINA, Rainscreen Association in North America"{wh("img/site/raina.png")}></a><a class="mlogo" href="https://www.metalconstruction.org/" target="_blank" rel="noopener"><img src="{r}img/site/mca.png" alt="MCA, Metal Construction Association"{wh("img/site/mca.png")}></a></div><a class="social" href="https://www.linkedin.com/company/33312311/" target="_blank" rel="noopener" aria-label="CFS Designs US on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
   <div><h6>Services</h6><ul><li><a href="{r}services.html#drawings">Shop Drawings</a></li><li><a href="{r}services.html#engineering">Engineering &amp; Design</a></li><li><a href="{r}services.html#fabrication">Fabrication</a></li><li><a href="{r}services.html#subconstruction">Subconstruction</a></li><li><a href="{r}services.html#bending">Flashing &amp; Bending</a></li><li><a href="{r}services.html#distribution">Distribution</a></li></ul></div>
   <div><h6>Company</h6><ul><li><a href="{r}about.html">About us</a></li><li><a href="{r}portfolio.html">Portfolio</a></li><li><a href="{r}materials.html">Materials</a></li><li><a href="{r}systems.html">CFS Systems</a></li><li><a href="{r}careers.html">Careers</a></li><li><a href="{r}downloads/CFS-Designs-US-Brochure.pdf" download>Brochure (PDF)</a></li></ul></div>
   <div><h6>Contact</h6><ul><li><a href="tel:+15404248623">(540) 424-8623</a></li><li><a href="mailto:info@cfsdesignsus.com">info@cfsdesignsus.com</a></li><li>Mon&ndash;Fri 7:00 am&ndash;3:30 pm</li><li><a href="{r}tracking.html">Track a delivery</a></li></ul></div>
@@ -162,28 +175,23 @@ def pcard(p, r="", big=False):
             + (f'<span class="tag">{E(p["sector"])}</span>' if p["sector"] else '') + f'<div class="cap"><b>{E(p["name"])}</b><span>{E(p["loc"])}</span></div></a>')
 
 
-SERVICES = [
-    ("drawings", "Shop Drawings", "img/site/drawings.jpg",
-     "We do not just build beautiful facades, we build success from the start. Our in-house team creates meticulous shop drawings, so every detail of your metal panel or fiber cement project is clear, precise and efficient. That means fewer errors, smoother construction, and a project that stays on schedule and on budget."),
-    ("engineering", "Engineering & Design Assistance", "img/projects/7607/00.jpg",
-     "Engineers, architects and draftsmen with over 100 years of combined construction expertise help you shape the design and make it buildable, from the first concept to the final detail."),
-    ("fabrication", "Fabrication", "img/projects/deloitte/00.jpg",
-     "We combine technology with craftsmanship to deliver stunning, durable metal panel and fiber cement facades. Our in-house fabrication ensures the highest quality and unmatched lead times, while our team works with you to achieve your design vision."),
-    ("subconstruction", "Rainscreen Subconstruction", "img/projects/1265-main-street/00.jpg",
-     "The tested subframe systems behind the facade: fabricated and supplied with the panels, so the whole rainscreen comes from one partner."),
-    ("bending", "Flashing & Bending", "img/site/factory.jpg",
-     "Copings, flashings and trims bent to profile on our own brakes, labeled by Job and packed with the panels they belong to."),
-    ("distribution", "Distribution", "img/site/trucks.jpg",
-     "High quality interior and exterior products from market leaders around the world, packed by area and delivered on schedule, every pallet tracked."),
+SERVICES = [  # key, image (the title and text are in site_texts.py: services.list.<key>_title / <key>_text)
+    ("drawings", "img/site/drawings.jpg"),
+    ("engineering", "img/projects/7607/00.jpg"),
+    ("fabrication", "img/projects/deloitte/00.jpg"),
+    ("subconstruction", "img/projects/1265-main-street/00.jpg"),
+    ("bending", "img/site/factory.jpg"),
+    ("distribution", "img/site/trucks.jpg"),
 ]
+SERVICES = [(k, raw_text(f"services.list.{k}_title"), img, raw_text(f"services.list.{k}_text")) for k, img in SERVICES]
 BRANDS = ["Alucobond", "Alpolic", "Reynobond", "Alfrex", "Equitone", "Nichiha", "Fundermax", "Rockany", "ATAS", "Englert", "Imetco", "Majestic Steel", "SAF", "SFS"]
 
 
 PATHS = [
-    ("For architects &amp; engineers", "Specify with confidence.", [("CFS rainscreen systems", "systems.html"), ("Testing reports", "materials.html#reports"), ("Sustainability", "materials.html#sustainability"), ("Request samples", "materials.html#samples")]),
-    ("For general contractors", "Clear quotes, on schedule.", [("Request a quote", "contact.html"), ("Projects we have built", "portfolio.html"), ("Live delivery tracking", "tracking.html"), ("Questions and answers", "contact.html#faq")]),
-    ("For installers", "We supply. You install.", [("Shop drawings for your crew", "services.html#drawings"), ("Track your pallets", "tracking.html"), ("Flashing &amp; bending", "services.html#bending"), ("Technical support from our team", "contact.html")],
-     "CFS does not install. We work for installers, never against them."),
+    (t('home.paths.p1_for'), t('home.paths.p1_title'), [("CFS rainscreen systems", "systems.html"), ("Testing reports", "materials.html#reports"), ("Sustainability", "materials.html#sustainability"), ("Request samples", "materials.html#samples")]),
+    (t('home.paths.p2_for'), t('home.paths.p2_title'), [("Request a quote", "contact.html"), ("Projects we have built", "portfolio.html"), ("Live delivery tracking", "tracking.html"), ("Questions and answers", "contact.html#faq")]),
+    (t('home.paths.p3_for'), t('home.paths.p3_title'), [("Shop drawings for your crew", "services.html#drawings"), ("Track your pallets", "tracking.html"), ("Flashing &amp; bending", "services.html#bending"), ("Technical support from our team", "contact.html")],
+     t('home.paths.p3_note')),
 ]
 
 
@@ -191,12 +199,13 @@ def paths_block():
     cols = "".join(f'<div class="path rv"><div class="eyebrow">{a}</div><h3>{b}</h3><ul>' + "".join(f'<li><a href="{h}">{t} <span>&rarr;</span></a></li>' for t, h in links) + '</ul>'
                    + (f'<p class="pnote">{rest[0]}</p>' if rest else '') + '</div>'
                    for a, b, links, *rest in PATHS)
-    return f'<section class="paths-s"><div class="wrap"><h2 class="rv" style="font-size:40px">What are you looking for?</h2><div class="paths">{cols}</div></div></section>'
+    return f'<section class="paths-s"><div class="wrap"><h2 class="rv" style="font-size:40px">{t("home.paths.heading")}</h2><div class="paths">{cols}</div></div></section>'
 
 
 def home():
     r = ""
     feat = "".join(pcard(BY[s], r, i == 0) for i, s in enumerate(FEATURED[:5]))
+    steps = "\n    ".join(f'<div class="fstep rv"><div class="n">0{i}</div><h4>{t(f"home.how.s{i}_title")}</h4><p>{t(f"home.how.s{i}_text")}</p></div>' for i in range(1, 6))
     cards = "".join(f'<a class="card" href="services.html#{k}"><div class="vis" style="background-image:url({img})"></div><div class="body"><span class="num">0{i+1}</span><h3>{E(t)}</h3><p>{E(d.split(". ")[0])}.</p></div></a>'
                     for i, (k, t, img, d) in enumerate(SERVICES))
     body = f"""
@@ -204,8 +213,8 @@ def home():
   <div class="heroimg" aria-hidden="true"></div>
   <div class="wrap">
     <span class="dash"><i></i><i></i><i></i></span>
-    <h1>Rainscreen facades, <em>from drawing to delivery.</em></h1>
-    <p class="lead">Shop drawings, engineering, fabrication, subframing, flashing and distribution. One partner, one 100,000 sq ft facility in Fredericksburg, Virginia, and every pallet tracked to your jobsite.</p>
+    <h1>{t('home.hero.title')} <em>{t('home.hero.title_blue')}</em></h1>
+    <p class="lead">{t('home.hero.lead')}</p>
     <div class="ctas"><a class="btn btn-blue" href="contact.html">Request a quote &rarr;</a><a class="btn btn-ghost" href="portfolio.html">See our projects</a></div>
   </div>
   <a class="live" href="tracking.html">
@@ -224,27 +233,23 @@ def home():
 {paths_block()}
 <section><div class="wrap">
   <div class="eyebrow rv">One-stop shop</div>
-  <h2 class="rv">Everything your facade needs, under one roof.</h2>
-  <p class="sub rv">From the first sketch to the last pallet on site, one team owns the details, so your crew installs instead of chasing parts.</p>
+  <h2 class="rv">{t('home.services.heading')}</h2>
+  <p class="sub rv">{t('home.services.sub')}</p>
   <div class="cards six">{cards}</div>
   <div class="brands"><span class="lbl">Materials from market leaders</span><div class="marquee"><div class="mtrack">{''.join(f'<span>{b}</span>' for b in BRANDS * 2)}</div></div></div>
 </div></section>
 <section class="process"><div class="wrap">
   <div class="eyebrow rv">How we work</div>
-  <h2 class="rv">From shop drawing to signed delivery.</h2>
-  <p class="sub rv">Every panel has an ID. Every step is recorded. Nothing is guessed.</p>
+  <h2 class="rv">{t('home.how.heading')}</h2>
+  <p class="sub rv">{t('home.how.sub')}</p>
   <div class="flow">
-    <div class="fstep rv"><div class="n">01</div><h4>Plan</h4><p>Your drawings become a panel list, checked line by line before anything is cut.</p></div>
-    <div class="fstep rv"><div class="n">02</div><h4>Fabricate</h4><p>Routing and bending in our own factory, each piece scanned as it is finished.</p></div>
-    <div class="fstep rv"><div class="n">03</div><h4>Pack</h4><p>Pallets built by area and elevation, with a QR code and a packing list.</p></div>
-    <div class="fstep rv"><div class="n">04</div><h4>Load</h4><p>Photos and the driver's signature at loading, sent to you automatically.</p></div>
-    <div class="fstep rv"><div class="n">05</div><h4>Deliver</h4><p>Proof of Delivery with photos, signature and time, the moment it arrives.</p></div>
+    {steps}
   </div>
 </div></section>
 {tracker_block(r)}
 <section><div class="wrap">
   <div class="eyebrow rv">Portfolio</div>
-  <h2 class="rv">Buildings we are proud of.</h2>
+  <h2 class="rv">{t('home.portfolio.heading')}</h2>
   <div class="pgrid">{feat}</div>
   <div style="margin-top:34px"><a class="btn btn-ghost" href="portfolio.html">See all {len(P)} projects &rarr;</a></div>
 </div></section>
@@ -257,13 +262,13 @@ def tracker_block(r):
     return f"""<section class="tracker"><div class="wrap tgrid">
   <div>
     <div class="eyebrow rv">Only at CFS</div>
-    <h2 class="rv">Know where your facade is. Always.</h2>
-    <p class="sub rv">Every Job gets its own live page. Your project manager sees what is cut, what is packed, what is on the truck and what was delivered, with photos and signatures.</p>
+    <h2 class="rv">{t('home.tracker.heading')}</h2>
+    <p class="sub rv">{t('home.tracker.sub')}</p>
     <div class="feat">
-      <div><i>1</i>Live status of every pallet, from the factory floor to your site.</div>
-      <div><i>2</i>Proof of Loading and Proof of Delivery by email, with photos.</div>
-      <div><i>3</i>Delivery date confirmations before the truck leaves.</div>
-      <div><i>4</i>One link for the whole Job. No account, no app to install.</div>
+      <div><i>1</i>{t('home.tracker.f1')}</div>
+      <div><i>2</i>{t('home.tracker.f2')}</div>
+      <div><i>3</i>{t('home.tracker.f3')}</div>
+      <div><i>4</i>{t('home.tracker.f4')}</div>
     </div>
     <div style="margin-top:34px"><a class="btn btn-blue" href="{r}tracking.html">Try the demo &rarr;</a></div>
   </div>
@@ -302,8 +307,8 @@ def factory_block(r):
     {bg_video(r)}
     <div style="position:relative;z-index:2;max-width:540px">
       <div class="eyebrow">Our facility</div>
-      <h2>100,000 square feet in Fredericksburg, Virginia.</h2>
-      <p class="sub">Fabrication, bending, warehouse and loading docks on one campus, so every facade leaves complete and on time.</p>
+      <h2>{t('home.factory.heading')}</h2>
+      <p class="sub">{t('home.factory.sub')}</p>
       <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-blue" type="button" onclick="openFilm()">&#9654;&nbsp; Watch the aerial film</button><a class="btn btn-ghost" href="{r}about.html">Our story</a><a class="btn btn-ghost" href="{r}downloads/CFS-Designs-US-Brochure.pdf" download>Brochure (PDF)</a></div>
     </div>
   </div>
@@ -314,8 +319,8 @@ def factory_block(r):
 def cta_block(r):
     return f"""<section class="cta"><div class="wrap"><div class="ctabox">
   <div>
-    <h2>Send us your drawings. Get a clear quote.</h2>
-    <p>Upload plans or a panel list and tell us your schedule. A real person from our team answers you, Monday to Friday, 7:00 am to 3:30 pm.</p>
+    <h2>{t('home.cta.heading')}</h2>
+    <p>{t('home.cta.text')}</p>
   </div>
   {quote_form()}
 </div></div></section>"""
@@ -459,7 +464,7 @@ def map_block():
     return f"""<section class="mapsec"><div class="wrap">
   <div class="eyebrow">Where we have built</div>
   <h2 style="font-size:40px">{total} projects in {len(states)} states.</h2>
-  <p class="sub">Tap a city to see what we built there. Blue cities have projects with photos.</p>
+  <p class="sub">{t('portfolio.map.sub')}</p>
   <div class="maps">
     <figure class="map"><svg viewBox="0 0 975 610" role="img" aria-label="Map of CFS projects in the United States"><g class="st">{paths}</g><rect class="zoombox" x="{zx:.1f}" y="{zy:.1f}" width="{zw:.1f}" height="{zh:.1f}"/>{dots(1, False)}</svg><figcaption>United States</figcaption></figure>
     <figure class="map"><svg viewBox="{zx:.1f} {zy:.1f} {zw:.1f} {zh:.1f}" role="img" aria-label="Map of CFS projects around Washington, DC"><g class="st" style="stroke-width:{.5 * k * 4:.2f}">{paths}</g>{dots(k * 2.6, True, k * 15)}</svg><figcaption>Washington, DC region</figcaption></figure>
@@ -478,7 +483,7 @@ def portfolio():
 <header class="phead" style="background-image:url(img/projects/edgewood/00.jpg)"><div class="wrap">
   <div class="eyebrow">Portfolio</div>
   <h1>{len(P)} buildings. One standard.</h1>
-  <p class="lead">Residential towers, hospitals, universities, stores and public buildings across the East Coast and beyond.</p>
+  <p class="lead">{t('portfolio.top.lead')}</p>
 </div></header>
 {map_block()}
 <section style="padding-top:60px" id="all"><div class="wrap">
@@ -526,8 +531,8 @@ def services():
                      for i, (k, t, img, d) in enumerate(SERVICES))
     body = f"""
 <header class="phead" style="background-image:url(img/site/factory.jpg)"><div class="wrap">
-  <div class="eyebrow">Services</div><h1>One partner for the whole rainscreen.</h1>
-  <p class="lead">Our one-stop shop model supports your team from the first drawing to the last pallet on site.</p>
+  <div class="eyebrow">Services</div><h1>{t('services.top.title')}</h1>
+  <p class="lead">{t('services.top.lead')}</p>
 </div></header>
 <section><div class="wrap svcs">{blocks}</div></section>
 {cta_block(r)}"""
@@ -537,41 +542,41 @@ def services():
 
 def materials():
     r = ""
-    cats = [("ACM", "Aluminum composite material panels in custom finishes and colors, routed and folded in-house.", "img/projects/wardman/00.jpg"),
-            ("Fiber Cement", "Fiber cement panels and planks, cut to size and supplied with the right fastening system.", "img/projects/225/00.jpg"),
-            ("High Pressure Laminate (HPL)", "Durable, color-stable HPL facade panels for exterior and interior work.", "img/projects/gensler/00.jpg"),
-            ("Flashing & Miscellaneous Metals", "Break metal trims, copings and flashings that finish every facade.", "img/site/factory.jpg")]
-    c = "".join(f'<div class="card"><div class="vis" style="background-image:url({img})"></div><div class="body"><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for t, d, img in cats)
+    cats = [(t("materials.cards.acm_title"), t("materials.cards.acm_text"), "img/projects/wardman/00.jpg"),
+            (t("materials.cards.fc_title"), t("materials.cards.fc_text"), "img/projects/225/00.jpg"),
+            (t("materials.cards.hpl_title"), t("materials.cards.hpl_text"), "img/projects/gensler/00.jpg"),
+            (t("materials.cards.metal_title"), t("materials.cards.metal_text"), "img/site/factory.jpg")]
+    c = "".join(f'<div class="card"><div class="vis" style="background-image:url({img})"></div><div class="body"><h3>{a}</h3><p>{b}</p></div></div>' for a, b, img in cats)
     reports = [("CFS 3000", "ACM Wet Joint"), ("CFS 4000", "ACM Dry Joint"), ("CFS 5000", "Fiber Cement Concealed Fastener"), ("CFS 6000", "Fiber Cement Face Fastener")]
     rp = "".join(f'<div class="rep"><b>{a}</b><span>{b} Testing Report</span><a class="btn btn-ghost" href="contact.html">Request PDF</a></div>' for a, b in reports)
     body = f"""
 <header class="phead" style="background-image:url(img/projects/wmata/00.jpg)"><div class="wrap">
-  <div class="eyebrow">Materials</div><h1>Top quality products from market leaders.</h1>
-  <p class="lead">From break metal trims to complete facade systems, our suppliers give you the best materials for every rainscreen.</p>
+  <div class="eyebrow">Materials</div><h1>{t('materials.top.title')}</h1>
+  <p class="lead">{t('materials.top.lead')}</p>
 </div></header>
 <section><div class="wrap">
   <div class="cards four">{c}</div>
   <div class="brands" style="margin-top:80px"><span class="lbl">Brands we carry</span><div class="marquee"><div class="mtrack">{''.join(f'<span>{b}</span>' for b in BRANDS * 2)}</div></div></div>
 </div></section>
 <section class="process" id="reports"><div class="wrap">
-  <div class="eyebrow">Tested systems</div><h2>Our testing reports.</h2>
-  <p class="sub">CFS systems are tested. Architects and engineers can request each report.</p>
+  <div class="eyebrow">Tested systems</div><h2>{t('materials.reports.heading')}</h2>
+  <p class="sub">{t('materials.reports.sub')}</p>
   <div class="reps">{rp}</div>
 </div></section>
 <section id="sustainability"><div class="wrap">
-  <div class="eyebrow">Sustainability</div><h2>Better walls, less waste.</h2>
-  <p class="sub">A rainscreen is one of the most durable ways to clad a building. Here is how we help your project meet its goals.</p>
+  <div class="eyebrow">Sustainability</div><h2>{t('materials.sus.heading')}</h2>
+  <p class="sub">{t('materials.sus.sub')}</p>
   <div class="sus">
-    <div class="path"><h3>Ventilated, insulated walls</h3><p>A rainscreen keeps the insulation outside the structure and lets the cavity behind the panels drain and dry, which helps the wall manage moisture and energy.</p></div>
-    <div class="path"><h3>Recyclable materials</h3><p>Aluminum can be recycled again and again without losing its properties, and the metal in our panels, trims and subframes can be recovered at the end of the building's life.</p></div>
-    <div class="path"><h3>Documents for your submittals</h3><p>Ask us for the manufacturer documentation your project needs: Environmental Product Declarations (EPDs), LEED data sheets and recycled content letters.</p></div>
-    <div class="path"><h3>Close to your jobsite</h3><p>Fabricated in Fredericksburg, Virginia, a short drive from Washington, DC, Maryland and Northern Virginia, with full pallets packed by area.</p></div>
+    <div class="path"><h3>{t('materials.sus.c1_title')}</h3><p>{t('materials.sus.c1_text')}</p></div>
+    <div class="path"><h3>{t('materials.sus.c2_title')}</h3><p>{t('materials.sus.c2_text')}</p></div>
+    <div class="path"><h3>{t('materials.sus.c3_title')}</h3><p>{t('materials.sus.c3_text')}</p></div>
+    <div class="path"><h3>{t('materials.sus.c4_title')}</h3><p>{t('materials.sus.c4_text')}</p></div>
   </div>
 </div></section>
 <section class="process" id="samples"><div class="wrap contact">
   <div>
-    <div class="eyebrow">Samples</div><h2 style="font-size:40px">See the real finish.</h2>
-    <p class="sub">Colors look different on screen. Tell us the material and the color you are considering, and we will send you a sample.</p>
+    <div class="eyebrow">Samples</div><h2 style="font-size:40px">{t('materials.samples.heading')}</h2>
+    <p class="sub">{t('materials.samples.sub')}</p>
   </div>
   <form class="form" onsubmit="return demoSubmit(this)">
     <label class="fl"><span>Name and company</span><input class="f" name="name" autocomplete="name" required></label>
@@ -594,14 +599,14 @@ def tracking():
     r = ""
     body = f"""
 <header class="phead" style="background-image:url(img/site/trucks.jpg)"><div class="wrap">
-  <div class="eyebrow">Tracking</div><h1>Follow your delivery, live.</h1>
-  <p class="lead">Everything about your Job is in the QR code on your pallets and packing lists. Scan it with your phone camera and your Job's live page opens. No account, no password.</p>
+  <div class="eyebrow">Tracking</div><h1>{t('tracking.top.title')}</h1>
+  <p class="lead">{t('tracking.top.lead')}</p>
   <div class="tways">
-    <div class="tway"><b>1</b><div><h4>Scan the QR code</h4><p>Every CFS pallet and packing list carries the QR code of its Job.</p></div></div>
-    <div class="tway"><b>2</b><div><h4>Or ask your project manager</h4><p>No QR code at hand? Ask your CFS project manager and we send you the private link of your Job by email or text message.</p></div></div>
+    <div class="tway"><b>1</b><div><h4>{t('tracking.top.w1_title')}</h4><p>{t('tracking.top.w1_text')}</p></div></div>
+    <div class="tway"><b>2</b><div><h4>{t('tracking.top.w2_title')}</h4><p>{t('tracking.top.w2_text')}</p></div></div>
   </div>
   <div class="ctas" style="margin-top:26px"><a class="btn btn-blue" href="contact.html">Ask for your link &rarr;</a><button class="btn btn-ghost" type="button" onclick="return demoTrack()">See an example</button></div>
-  <p class="demo-hint">For your security, a Job can only be opened from its QR code or its private link, never by typing a Job number.</p>
+  <p class="demo-hint">{t('tracking.top.hint')}</p>
 </div></header>
 <section class="tracker" id="result" hidden><div class="wrap">
   <div class="tres">
@@ -619,13 +624,13 @@ def about():
     r = ""
     body = f"""
 <header class="phead tall" style="background-image:url(video/drone-poster.jpg)">{bg_video(r)}<div class="wrap">
-  <div class="eyebrow">About us</div><h1>Since 2017, building the East Coast's facades.</h1>
+  <div class="eyebrow">About us</div><h1>{t('about.top.title')}</h1>
 </div></header>
 <section><div class="wrap about">
   <div>
-    <p class="story">Since 2017, CFS Designs US has been the premier fabricator of ACM, Fiber Cement, and miscellaneous metal facades for the East Coast. Our 100,000 square foot facility allows us to handle all aspects of fabrication and distribution, ensuring a smooth and efficient experience for our clients.</p>
-    <p class="sub" style="margin-top:22px">With a team of engineers, builders, architects, and draftsmen boasting over 100 years of combined construction expertise, we can tackle any project, from assisting with the design phase to flawless execution.</p>
-    <p class="sub" style="margin-top:22px">Our vision is to provide design solutions to our clients: high quality interior and exterior products from market leaders around the world, plus shop drawing, engineering and design assistance services. This full spectrum approach brings value that results in lasting relationships.</p>
+    <p class="story">{t('about.story.p1')}</p>
+    <p class="sub" style="margin-top:22px">{t('about.story.p2')}</p>
+    <p class="sub" style="margin-top:22px">{t('about.story.p3')}</p>
   </div>
   <div class="aimg" style="background-image:url(img/site/factory.jpg)"></div>
 </div></section>
@@ -639,33 +644,24 @@ def about():
                              desc="Since 2017, CFS Designs US has fabricated ACM, fiber cement and miscellaneous metal facades for the East Coast from a 100,000 square foot facility in Fredericksburg, Virginia."))
 
 
-FAQ = [
-    ("What do you need to prepare a quote?", "Architectural drawings, elevations or a panel list, in PDF, DWG or Excel, plus your schedule. If you only have an idea, send it anyway: our team will tell you what is missing."),
-    ("Which materials do you work with?", "Aluminum composite (ACM), fiber cement, high pressure laminate (HPL) and break metal flashings, from manufacturers such as Alucobond, Alpolic, Reynobond, Equitone, Nichiha and Fundermax."),
-    ("Do you provide shop drawings and engineering?", "Yes. Our in-house team prepares the shop drawings and supports the design and engineering, from the first concept to the final detail."),
-    ("Are CFS systems tested?", "Yes. Each CFS system (3000, 4000, 5000 and 6000) has a testing report. Architects and engineers can request it from our team."),
-    ("Do you supply the subframe and the flashing too?", "Yes. Panels, rainscreen subframe and flashings can all come from CFS, packed together by area so your crew has everything it needs."),
-    ("Where do you work?", "We are based in Fredericksburg, Virginia. Our featured projects are in 10 states, from Massachusetts to Texas, with most of them in Washington, DC, Maryland and Virginia."),
-    ("How do I follow my delivery?", "Every Job has its own tracking page. Use the private link we send you or scan the QR code on any CFS pallet to see what is in production, on the truck or delivered."),
-    ("When can I reach you?", "Monday to Friday, 7:00 am to 3:30 pm, at (540) 424-8623 or info@cfsdesignsus.com."),
-]
+FAQ = [(t(f"faq.top.q{i}"), t(f"faq.top.a{i}")) for i in range(1, 9)]  # texts in site_texts.py
 
 
 def faq_block():
-    items = "".join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
-    return f'<section class="process" id="faq"><div class="wrap faqw"><div><div class="eyebrow">FAQ</div><h2 style="font-size:40px">Questions we hear often.</h2></div><div>{items}</div></div></section>'
+    items = "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
+    return f'<section class="process" id="faq"><div class="wrap faqw"><div><div class="eyebrow">FAQ</div><h2 style="font-size:40px">{t("faq.top.heading")}</h2></div><div>{items}</div></div></section>'
 
 
 def contact():
     r = ""
     body = f"""
 <header class="phead short" style="background-image:url(img/projects/gmu/00.jpg)"><div class="wrap">
-  <div class="eyebrow">Contact</div><h1>Let's build your facade.</h1>
+  <div class="eyebrow">Contact</div><h1>{t('contact.top.title')}</h1>
 </div></header>
 <section><div class="wrap contact">
   <div>
-    <h2 style="font-size:40px">Request a quote</h2>
-    <p class="sub">Send drawings, a panel list or just an idea. We answer Monday to Friday, 7:00 am to 3:30 pm.</p>
+    <h2 style="font-size:40px">{t('contact.quote.heading')}</h2>
+    <p class="sub">{t('contact.quote.sub')}</p>
     <div class="cinfo">
       <div><small>Visit</small><b>5109 Commonwealth Dr<br>Fredericksburg, VA 22407</b></div>
       <div><small>Call</small><b><a href="tel:+15404248623">(540) 424-8623</a></b></div>
@@ -729,13 +725,13 @@ def section_svg(kind):
 
 SYSTEMS = [
     ("cfs-3000", "CFS 3000", "ACM Wet Joint System", "acm_wet", ("img/projects/wardman/00.jpg", "ACM facade by CFS: Wardman Park, Washington, DC"),
-     "Aluminum composite panels routed and returned into trays, with sealed joints for a crisp, continuous facade line."),
+     "systems.list.cfs3000"),
     ("cfs-4000", "CFS 4000", "ACM Dry Joint System", "acm_dry", ("img/projects/edgewood/00.jpg", "ACM facade by CFS: Edgewood, Washington, DC"),
-     "Aluminum composite panels with open reveals: a rainscreen that drains and ventilates, with clean shadow lines."),
+     "systems.list.cfs4000"),
     ("cfs-5000", "CFS 5000", "Fiber Cement Concealed Fastener System", "fc_hidden", ("img/projects/225/00.jpg", "Fiber cement facade by CFS: 225 Vine Street, Washington, DC"),
-     "Fiber cement panels held by concealed anchors on the CFS subframe, for a smooth face with no visible screws."),
+     "systems.list.cfs5000"),
     ("cfs-6000", "CFS 6000", "Fiber Cement Face Fastener System", "fc_face", ("img/projects/pickersgille/00.jpg", "Fiber cement facade by CFS: Pickersgill, Towson, MD"),
-     "Fiber cement panels fixed with colour-matched face fasteners on the CFS subframe: fast, economical and proven."),
+     "systems.list.cfs6000"),
 ]
 
 
@@ -743,15 +739,15 @@ def systems():
     r = ""
     cards = "".join(f'<a class="syscard" href="#{k}"><b>{code}</b><span>{E(name)}</span></a>' for k, code, name, *_ in SYSTEMS)
     blocks = "".join(f"""<div class="sys" id="{k}">
-      <div class="systxt"><div class="eyebrow">{code}</div><h2>{E(name)}</h2><p class="sub">{E(desc)}</p>
+      <div class="systxt"><div class="eyebrow">{code}</div><h2>{E(name)}</h2><p class="sub">{t(desc)}</p>
         <ul class="syslist"><li>Shop drawings and engineering support</li><li>Fabricated in our Fredericksburg factory</li><li>Subframe, panels and flashing from one partner</li><li>Testing report available</li></ul>
         <a class="btn btn-ghost" href="contact.html">Request the {code} report</a></div>
       <div class="sysvis"><figure class="sysphoto" style="background-image:url({img[0]})"><figcaption>{E(img[1])}</figcaption></figure><div class="sysdraw">{section_svg(kind)}</div></div>
     </div>""" for k, code, name, kind, img, desc in SYSTEMS)
     body = f"""
 <header class="phead" style="background-image:url(img/projects/gmu/00.jpg)"><div class="wrap">
-  <div class="eyebrow">CFS Systems</div><h1>Tested systems. Built by us.</h1>
-  <p class="lead">Four rainscreen systems for ACM and fiber cement, engineered, tested and fabricated by CFS Designs US.</p>
+  <div class="eyebrow">CFS Systems</div><h1>{t('systems.top.title')}</h1>
+  <p class="lead">{t('systems.top.lead')}</p>
 </div></header>
 <section style="padding-top:60px"><div class="wrap">
   <div class="syscards">{cards}</div>
@@ -767,15 +763,15 @@ def careers():
     jobs = "https://www.linkedin.com/company/33312311/jobs/"
     body = f"""
 <header class="phead" style="background-image:url(img/site/factory.jpg)"><div class="wrap">
-  <div class="eyebrow">Careers</div><h1>Join the team.</h1>
-  <p class="lead">We are growing. Help us build the East Coast's facades, from drawing to delivery.</p>
+  <div class="eyebrow">Careers</div><h1>{t('careers.top.title')}</h1>
+  <p class="lead">{t('careers.top.lead')}</p>
 </div></header>
 <section><div class="wrap about">
   <div>
     <div class="eyebrow">Now hiring</div>
-    <h2 style="margin:10px 0 18px">Sales Representatives</h2>
-    <p class="story">We are looking for new sales professionals to bring CFS rainscreen facades to architects, general contractors and installers.</p>
-    <p class="sub" style="margin-top:22px">You will work with a team of engineers, architects and draftsmen with over 100 years of combined construction expertise, backed by our 100,000 square foot facility in Fredericksburg, Virginia.</p>
+    <h2 style="margin:10px 0 18px">{t('careers.job.title')}</h2>
+    <p class="story">{t('careers.job.p1')}</p>
+    <p class="sub" style="margin-top:22px">{t('careers.job.p2')}</p>
     <p style="margin-top:30px"><a class="btn btn-blue" href="{jobs}" target="_blank" rel="noopener">See our openings on LinkedIn &rarr;</a></p>
   </div>
   <div class="aimg" style="background-image:url(img/site/drawings.jpg)"></div>
@@ -804,8 +800,12 @@ def build_all():
     for i, p in enumerate(P):
         project(i, p)
     seo_files()
+    # The catalog of editable texts, read by CFS Core (Website texts). Not served by the website (_config.yml).
+    write("data/texts.json", json.dumps(site_texts.catalog(), ensure_ascii=False, indent=1) + "\n")
     return len(PAGES)
 
 
 if __name__ == "__main__":
     print("built", build_all(), "pages")
+    if TEXT_OVERRIDES or TEXT_SKIPPED:
+        print("texts from CFS Core:", len(TEXT_OVERRIDES), "used", (", ignored: " + ", ".join(TEXT_SKIPPED)) if TEXT_SKIPPED else "")

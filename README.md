@@ -27,3 +27,12 @@ original photos (`content/originals/<slug>/`). The workflow `.github/workflows/p
 `tools/import_content.py` (photo enhancement, `data/projects.json`, portfolio cards, map coordinates) and `build.py`,
 commits the result and GitHub Pages serves it. Do not edit `data/projects.json` by hand once CFS Core has published:
 the next publish rewrites it.
+
+## Website texts from CFS Core
+
+The texts that people of CFS can change (titles, paragraphs, FAQ, footer line) are listed in `site_texts.py` with a
+key, a label and the default wording; `build.py` uses them through `t("key")`. CFS Core (Website texts, owner decision
+191a) commits the changed ones to `content/texts.json` (`{"key": "text"}`), which starts the same workflow. Texts are
+plain text and always HTML-escaped; unknown keys, empty texts and texts over 2,000 characters are ignored and printed
+by the build. `build.py` writes the catalog `data/texts.json` that the CFS Core screen reads (not served by the site).
+To make another text editable, add it to `site_texts.py` and use `t("key")`; never rename a key in use.
