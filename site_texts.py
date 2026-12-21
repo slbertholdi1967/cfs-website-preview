@@ -8,7 +8,7 @@ the catalog CFS Core reads to show the screen (pages, sections, labels, defaults
 To make a new text editable: add it here and use t("key") in build.py. Never rename a key that is in use: a text
 already changed in CFS Core would go back to the default (the old key is ignored and reported by the build).
 """
-import json, os
+import json, os, re
 
 # Page tabs of the CFS Core screen, in order: key, tab name, page that shows the texts.
 PAGES = [
@@ -211,7 +211,8 @@ def load_overrides(path):
     raw = json.load(open(path, encoding="utf-8"))
     out, skipped = {}, []
     for k, v in (raw.items() if isinstance(raw, dict) else []):
-        v = " ".join(v.split()) if isinstance(v, str) else ""
+        # Same as CFS Core (normalizeText): invisible characters go, runs of spaces and line breaks become one space.
+        v = " ".join(re.sub("[\u200b-\u200d\u2060\ufeff]", "", v).split()) if isinstance(v, str) else ""
         if k in DEFAULTS and v and len(v) <= MAX_LEN:
             out[k] = v
         else:

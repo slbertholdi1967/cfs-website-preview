@@ -206,7 +206,7 @@ def home():
     r = ""
     feat = "".join(pcard(BY[s], r, i == 0) for i, s in enumerate(FEATURED[:5]))
     steps = "\n    ".join(f'<div class="fstep rv"><div class="n">0{i}</div><h4>{t(f"home.how.s{i}_title")}</h4><p>{t(f"home.how.s{i}_text")}</p></div>' for i in range(1, 6))
-    cards = "".join(f'<a class="card" href="services.html#{k}"><div class="vis" style="background-image:url({img})"></div><div class="body"><span class="num">0{i+1}</span><h3>{E(t)}</h3><p>{E(d.split(". ")[0])}.</p></div></a>'
+    cards = "".join(f'<a class="card" href="services.html#{k}"><div class="vis" style="background-image:url({img})"></div><div class="body"><span class="num">0{i+1}</span><h3>{E(t)}</h3><p>{E(d.split(". ")[0].rstrip("."))}.</p></div></a>'
                     for i, (k, t, img, d) in enumerate(SERVICES))
     body = f"""
 <header class="hero">
