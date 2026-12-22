@@ -11,6 +11,13 @@ Owner: "deixe como regra de ouro, assim fica atualizado até as próximas atuali
 - Every batch of changes is checked before it is called done: type check and tests; a real browser test where the test user can reach the screen; then a code review of the batch, and a security review when sign-in, permissions, server functions or the database changed. Important findings are fixed before the owner publishes. Say plainly what was NOT tested.
 - Claude Code itself changes. Before relying on a command, a setting or a "best practice", read the official changelog (https://code.claude.com/docs/en/changelog) instead of memory. About once a month, or when the owner asks, run the health check (`/doctor` with the instruction audit) and bring this file up to date.
 
+## Golden rule: the SQL to run is the last thing in the message (owner, Dec 22 2026)
+
+Owner: "toda vez que você precisar escrever os SQL's, sempre deixar na última linha da mensagem, assim eu não preciso
+ficar procurando no texto". Whenever the owner has to run SQL, the chat message ends with it: first the short
+explanation and the expected result, then, as the very last thing, the SQL itself in one code block (and the approval
+file is still sent). Nothing is written after the SQL. The same rule is in every project of the owner.
+
 ## Golden rule: short chat replies (owner, Dec 8 2026)
 
 Owner: "melhor dar uma enxugada nas conversas, está rolando muita coisa". Replies in the chat are short: what was done, what
