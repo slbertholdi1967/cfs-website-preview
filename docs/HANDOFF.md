@@ -114,3 +114,10 @@ Every page is `noindex`, `robots.txt` blocks everything, the footer says "Previe
   photos (materials from CFS Inventory: ALUCOBOND 4 mm Salmon Terra Cotta x3 shades + McNair Charcoal). The first 23
   WhatsApp photos (pavilion with teal canopy, "Skyline Cafe") looked like another job and were not used. Pending: owner
   runs LBJ_Website_Project_SQL_for_approval.sql so CFS Core keeps the project on its next publish.
+
+## Website texts from CFS Core (Dec 21-23 2026, owner 191a / 192)
+
+Live: CFS Core /website/texts (owner confirmed the list loads, Dec 23). Table website_texts applied Dec 21. Texts come
+from site_texts.py; publishing commits content/texts.json and the workflow rebuilds. NOT yet seen: the first real
+publish of a text going through to the site (check the workflow run and the page when it happens).
+Owner 194: Mark stays Viewer in Lovable; nothing more to do on his request to prompt Lovable himself.
